@@ -1,13 +1,104 @@
-const buttons = document.querySelectorAll('[data-concept]');
-buttons.forEach(button => button.addEventListener('click', () => {
-  document.body.classList.toggle('concept-b', button.dataset.concept === 'b');
-  document.body.classList.toggle('concept-a', button.dataset.concept === 'a');
-  buttons.forEach(item => { const active = item === button; item.classList.toggle('active', active); item.setAttribute('aria-pressed', active); });
-}));
+const stage = document.querySelector('.scan-stage');
 const hero = document.querySelector('.hero');
-function updateScan() {
-  const progress = Math.max(0, Math.min(1, window.scrollY / Math.max(hero.offsetHeight, 1)));
-  hero.style.setProperty('--scan', `${20 + progress * 60}%`);
+const root = document.documentElement;
+
+// Index the letters along the upper half of an ellipse, from left to right.
+const words = hero.querySelectorAll('.hero-word > span');
+const angles = [178, 158, 142, 125, 109, 96, 78, 57, 38, 19, 2];
+let index = 0;
+for (const word of words) {
+  const letters = Array.from(word.textContent, character => {
+    const letter = document.createElement('span');
+    const angle = angles[index] * Math.PI / 180;
+    const order = Math.abs(index - 5);
+    letter.className = 'letter';
+    letter.textContent = character;
+    letter.style.setProperty('--flight-x', (Math.cos(angle) * 68) + 'vw');
+    letter.style.setProperty('--flight-y', (-Math.sin(angle) * 72) + 'vh');
+    letter.style.setProperty('--delay', order * 48 + 'ms');
+    letter.style.setProperty('--lag', order * .022);
+    index++;
+    return letter;
+  });
+  word.replaceChildren(...letters);
 }
+
+const guideParts = hero.querySelectorAll('.tooth-guide, .guide-heading, .guide-caption');
+const treatmentButtons = hero.querySelectorAll('[data-treatment]');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+for (const button of treatmentButtons) {
+  button.addEventListener('click', () => {
+    hero.dataset.selected = button.dataset.treatment;
+    treatmentButtons.forEach(item => item.setAttribute('aria-pressed', item === button));
+  });
+}
+document.getElementById('more-treatments').addEventListener('click', () => {
+  document.getElementById('all-treatments').showModal();
+});
+
+let introComplete = false;
+
+async function startIntro() {
+  const layers = hero.querySelectorAll('.tooth');
+  await Promise.allSettled(Array.from(layers, layer => layer.decode()));
+  root.dataset.intro = 'ready';
+  const animations = hero.querySelector('.tooth-wrap').getAnimations();
+  await Promise.allSettled(animations.map(animation => animation.finished));
+  introComplete = true;
+  updateScan();
+}
+
+// One playhead owns all visual states. Changing direction only changes its target.
+const scanEnd = 620;
+const turnStart = scanEnd;
+const burstEnd = turnStart + 330;
+const turnEnd = turnStart + 1000;
+const enamelEnd = turnEnd + 180;
+const guideEnd = turnEnd + 680;
+// Round up so the native scroll limit can always reach the scan trigger.
+const scanDistance = () => Math.ceil(hero.offsetHeight * .95);
+let target = 0;
+let playhead = 0;
+let frame = 0;
+let lastFrame = 0;
+
+function phase(start, end) {
+  return Math.max(0, Math.min(1, (playhead - start) / (end - start)));
+}
+
+function renderScene() {
+  const burst = phase(turnStart, burstEnd);
+  const turn = phase(turnStart, turnEnd);
+  const guide = phase(turnEnd, guideEnd);
+  hero.style.setProperty('--scroll-scan', (50 * phase(0, scanEnd)) + '%');
+  hero.style.setProperty('--burst', burst);
+  hero.style.setProperty('--laser-alpha', .85 * (1 - burst));
+  hero.style.setProperty('--mesh-alpha', 1 - phase(turnEnd, enamelEnd));
+  hero.style.setProperty('--guide', guide);
+  hero.classList.toggle('guide-visible', guide > 0);
+  guideParts.forEach(part => { part.inert = guide === 0; });
+}
+
+function tick(now) {
+  const step = reducedMotion.matches ? guideEnd : Math.min(now - lastFrame, 64);
+  lastFrame = now;
+  playhead += Math.sign(target - playhead) * Math.min(step, Math.abs(target - playhead));
+  renderScene();
+  frame = playhead === target ? 0 : requestAnimationFrame(tick);
+}
+
+function updateScan() {
+  const offset = -stage.getBoundingClientRect().top;
+  const distance = scanDistance();
+  const scan = introComplete ? Math.max(0, Math.min(1, offset / distance)) : 0;
+  target = scan === 1 ? guideEnd : scan * scanEnd;
+  if (!frame) {
+    lastFrame = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+}
+
 window.addEventListener('scroll', updateScan, { passive: true });
+window.addEventListener('resize', updateScan);
 updateScan();
+startIntro();
