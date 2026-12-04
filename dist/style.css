@@ -194,3 +194,83 @@ dialog .services ul { color: inherit; }
   height: auto;
   filter: drop-shadow(0 2px 2px rgb(6 46 74 / 18%));
 }
+.floating-tooth { position: relative; top: 30px; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro="ready"] .floating-tooth {
+    animation: float-tooth 3.4s ease-in-out 1.55s infinite alternate;
+  }
+  .guide-visible .floating-tooth:has(.pin button:is(:hover, :focus-visible)) {
+    animation-play-state: paused;
+  }
+}
+@keyframes float-tooth {
+  from { transform: translateY(0); }
+  to { transform: translateY(-13px); }
+}
+
+.pin-implant { left: 58%; top: 58%; }
+.pin-implant::after { right: auto; left: 4px; }
+.pin-implant button { right: auto; left: calc(4px + var(--leader)); }
+@media (max-width: 700px) {
+  .pin-root button, .pin-implant button { white-space: normal; width: 105px; }
+  .pin-implant { left: 54%; }
+}
+
+.floating-tooth::before {
+  content: "";
+  position: absolute;
+  left: 25%; right: 25%; bottom: -1.5%;
+  height: 4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(3 34 54 / 28%), transparent 72%);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro="ready"] .floating-tooth::before {
+    animation: shadow-float 3.4s ease-in-out 1.55s infinite alternate;
+  }
+}
+@keyframes shadow-float {
+  to { transform: translateY(13px) scaleX(1.18); opacity: .72; }
+}
+.turn-view {
+  display: none;
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100cqw, 85.55cqh);
+  aspect-ratio: 1160 / 1356;
+  overflow: hidden;
+}
+.concept-b .turn-view { width: min(100cqw, 90.23cqh); aspect-ratio: 1191 / 1320; }
+.turning .turn-view { display: block; }
+.turning .tooth-surfaces { visibility: hidden; }
+.turn-view canvas { display: block; width: 100%; height: 100%; }
+.turn-sheet { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .letter { transform: none; }
+}
+
+/* Cap the native document scroll range during the turn. Upward scrolling stays native. */
+html.awaiting-treatments { overflow-y: auto; }
+.awaiting-treatments body {
+  height: calc(100vh + var(--scan-distance));
+  height: calc(100dvh + var(--scan-distance));
+  overflow: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tooth-guide { opacity: 1; }
+  .pin::before { opacity: clamp(0, calc(var(--guide, 0) * 5), 1); }
+  .pin::after {
+    transform-origin: right;
+    transform: scaleX(clamp(0, calc(var(--guide, 0) * 1.7), 1));
+  }
+  :is(.pin-enamel, .pin-implant)::after { transform-origin: left; }
+  .pin button {
+    --concealed: clamp(0%, calc((1 - var(--guide, 0)) * 140%), 100%);
+    clip-path: inset(0 0 0 var(--concealed) round 24px);
+  }
+  :is(.pin-enamel, .pin-implant) button {
+    clip-path: inset(0 var(--concealed) 0 0 round 24px);
+  }
+}

@@ -28,20 +28,26 @@
   </svg>
 </a></header><div class="hero-center">
   <h1 class="hero-word" aria-label="Dental Krone"><span aria-hidden="true">DENTAL</span> <span aria-hidden="true">KRONE</span></h1>
-  <div class="tooth-wrap">
+  <div class="floating-tooth"><div class="tooth-wrap">
     <div class="tooth-surfaces">
       <img class="tooth tooth-a" src="images/diente-blanco.png" alt="Diente con efecto de escaneo digital">
       <img class="tooth tooth-a tooth-grid" src="images/scan-completo.jpg" alt="">
 
 
     </div>
+    <div class="turn-view" aria-hidden="true">
+      <canvas></canvas>
+      <img class="turn-sheet turn-a" src="images/turn-a.webp" alt="">
+
+    </div>
     <div class="tooth-guide" inert>
       <div class="pin pin-cleaning"><button type="button" data-treatment="limpieza" aria-pressed="true">Limpiezas dentales</button></div>
       <div class="pin pin-enamel"><button type="button" data-treatment="blanqueamiento" aria-pressed="false">Blanqueamiento</button></div>
       <div class="pin pin-root"><button type="button" data-treatment="extraccion" aria-pressed="false">Extracciones dentales</button></div>
+      <div class="pin pin-implant"><button type="button" data-treatment="implante" aria-pressed="false">Implantes dentales con corona</button></div>
     </div>
     <div class="scan-line" aria-hidden="true"></div>
-  </div>
+  </div></div>
   <div class="guide-heading" inert><h2>Tratamientos</h2></div>
   <div class="guide-caption" inert>
     <button type="button" id="more-treatments">Ver más tratamientos</button>
