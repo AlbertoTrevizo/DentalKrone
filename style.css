@@ -208,6 +208,14 @@ dialog .services ul { color: inherit; }
   to { transform: translateY(-13px); }
 }
 
+.pin-implant { left: 58%; top: 58%; }
+.pin-implant::after { right: auto; left: 4px; }
+.pin-implant button { right: auto; left: calc(4px + var(--leader)); }
+@media (max-width: 700px) {
+  .pin-root button, .pin-implant button { white-space: normal; width: 105px; }
+  .pin-implant { left: 54%; }
+}
+
 .floating-tooth::before {
   content: "";
   position: absolute;
