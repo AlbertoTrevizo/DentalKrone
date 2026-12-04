@@ -6,6 +6,42 @@
 .hero .header{height:59px;padding:0;background:transparent}.concept-a .header-cta{background:#fff;color:#0c659c}
 .hero{display:flex;flex-direction:column}.hero-center{height:auto;flex:1}.tooth-wrap{width:480px;height:540px;max-width:85vw;max-height:65vh}@media(max-width:700px){.tooth-wrap{width:360px;height:420px}}
 
+@property --intro-offset {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+.scan-stage .hero { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; }
+.hero-word span { display: inline-block; }
+.tooth-wrap { --beam: calc(50% + var(--intro-offset) - var(--scroll-scan, 0%)); }
+.tooth-surfaces {
+  position: absolute;
+  inset: 0;
+
+}
+.tooth-grid { clip-path: inset(var(--beam) 0 0); }
+.scan-line { top: var(--beam); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro="loading"] :is(.hero-word span, .tooth-wrap) { opacity: 0; }
+  [data-intro="ready"] .letter {
+    animation: letter-entry 1.1s cubic-bezier(.2,.7,.2,1) var(--delay) backwards;
+  }
+  [data-intro="ready"] .tooth-wrap {
+    animation: tooth-entry 1.15s cubic-bezier(.2,.7,.2,1) both, initial-scan 1.55s ease-in-out both;
+  }
+}
+@keyframes letter-entry {
+  from { translate: var(--flight-x) var(--flight-y); opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes tooth-entry {
+  from { transform: translateY(45vh); }
+  to { transform: translateY(0); }
+}
+@keyframes initial-scan { from { --intro-offset: 50%; } to { --intro-offset: 0%; } }
+
 .brand {
   display: inline-flex;
   --logo-light: #fff;
