@@ -92,6 +92,89 @@ body .scan-stage .hero, body .care {
   .letter { transform: none; }
 }
 
+.scan-stage::after { content: ""; display: block; height: 110svh; }
+.guide-heading, .guide-caption, .tooth-guide { visibility: hidden; opacity: var(--guide, 0); }
+.guide-visible :is(.guide-heading, .guide-caption, .tooth-guide) { visibility: visible; }
+.guide-heading, .guide-caption {
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+  color: var(--page-text);
+}
+.guide-heading { top: 0; pointer-events: none; }
+.guide-heading h2 { font: 600 clamp(28px,4vw,54px)/1.05 Manrope,sans-serif; letter-spacing: -.05em; margin: 0; }
+.guide-caption { bottom: 0; }
+.guide-caption p { max-width: 43ch; margin: 0 auto 12px; line-height: 1.45; text-wrap: balance; }
+.guide-caption button, dialog button {
+  cursor: pointer;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid currentColor;
+  border-radius: 20px;
+  padding: 8px 18px;
+}
+.tooth-wrap { container-type: size; }
+.tooth-guide {
+  position: absolute;
+  width: min(100cqw, 85.55cqh);
+  aspect-ratio: 1160 / 1356;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.concept-b .tooth-guide { width: min(100cqw, 90.23cqh); aspect-ratio: 1191 / 1320; }
+.pin {
+  position: absolute;
+  color: #07577b;
+  --leader: clamp(24px, 6vw, 108px);
+}
+.pin-cleaning { left: 42%; top: 17%; }
+.pin-enamel { left: 71%; top: 38%; }
+.pin-root { left: 48%; top: 76%; }
+.concept-b .pin-root { left: 57%; top: 79%; }
+.pin::before {
+  content: ""; position: absolute; width: 9px; height: 9px;
+  transform: translate(-50%,-50%); background: white; border: 2px solid currentColor; border-radius: 50%;
+}
+.pin::after { content: ""; position: absolute; top: 0; right: 4px; width: var(--leader); height: 1.5px; background: #3291af; }
+.pin button {
+  pointer-events: auto; position: absolute; right: calc(4px + var(--leader)); top: 0;
+  transform: translateY(-50%); white-space: nowrap; padding: 10px 15px; border-radius: 24px;
+  border: 1px solid #9bc8da; background: #eefaff; color: #104b6a;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.pin button[aria-pressed="true"] { background: #0b527a; color: white; border-color: white; }
+.pin:has([aria-pressed="true"])::before { background: #00c3e4; box-shadow: 0 0 0 4px #fff9; }
+.pin-enamel::after { left: 4px; right: auto; }
+.pin-enamel button { left: calc(4px + var(--leader)); right: auto; }
+.hero[data-selected="blanqueamiento"] .tooth:not(.tooth-grid) {
+  filter: brightness(calc(1 + .17 * var(--guide,0))) saturate(calc(1 - .4 * var(--guide,0)));
+}
+dialog { color: var(--page-text); background: var(--panel); border: 1px solid var(--rule); border-radius: 16px; width: min(920px,92vw); max-height: 80svh; padding: 24px; }
+dialog::backdrop { background: rgb(4 25 43 / 72%); }
+dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+dialog h2 { font-size: clamp(20px,3vw,32px); margin: 0; }
+dialog .services { margin-top: 22px; }
+dialog .services ul { color: inherit; }
+@media (max-width: 700px) {
+  .pin { --leader: 12px; }
+  .pin button { font-size: 13px; padding: 9px 10px; }
+  .pin-enamel { left: 63%; }
+  .guide-caption p { font-size: 15px; }
+  dialog .services { grid-template-columns: 1fr; }
+}
+@media (max-height: 650px) {
+  .tooth-wrap { max-height: 52svh; }
+  .guide-heading h2 { font-size: 28px; }
+  .guide-caption p { margin-bottom: 4px; }
+}
+@media (max-width: 360px) {
+  .pin { --leader: 6px; }
+  .pin-cleaning { left: 48%; }
+  .pin-enamel { left: 55%; }
+}
+
 .brand {
   display: inline-flex;
   --logo-light: #fff;

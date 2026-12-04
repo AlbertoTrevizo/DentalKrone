@@ -23,17 +23,81 @@ for (const word of words) {
   word.replaceChildren(...letters);
 }
 
+const guideParts = hero.querySelectorAll('.tooth-guide, .guide-heading, .guide-caption');
+const treatmentButtons = hero.querySelectorAll('[data-treatment]');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+for (const button of treatmentButtons) {
+  button.addEventListener('click', () => {
+    hero.dataset.selected = button.dataset.treatment;
+    treatmentButtons.forEach(item => item.setAttribute('aria-pressed', item === button));
+  });
+}
+document.getElementById('more-treatments').addEventListener('click', () => {
+  document.getElementById('all-treatments').showModal();
+});
+
+let introComplete = false;
+
 async function startIntro() {
   const layers = hero.querySelectorAll('.tooth');
   await Promise.allSettled(Array.from(layers, layer => layer.decode()));
   root.dataset.intro = 'ready';
+  const animations = hero.querySelector('.tooth-wrap').getAnimations();
+  await Promise.allSettled(animations.map(animation => animation.finished));
+  introComplete = true;
+  updateScan();
+}
+
+// One playhead owns all visual states. Changing direction only changes its target.
+const scanEnd = 620;
+const turnStart = scanEnd;
+const burstEnd = turnStart + 330;
+const turnEnd = turnStart + 1000;
+const enamelEnd = turnEnd + 180;
+const guideEnd = turnEnd + 680;
+// Round up so the native scroll limit can always reach the scan trigger.
+const scanDistance = () => Math.ceil(hero.offsetHeight * .95);
+let target = 0;
+let playhead = 0;
+let frame = 0;
+let lastFrame = 0;
+
+function phase(start, end) {
+  return Math.max(0, Math.min(1, (playhead - start) / (end - start)));
+}
+
+function renderScene() {
+  const burst = phase(turnStart, burstEnd);
+  const turn = phase(turnStart, turnEnd);
+  const guide = phase(turnEnd, guideEnd);
+  hero.style.setProperty('--scroll-scan', (50 * phase(0, scanEnd)) + '%');
+  hero.style.setProperty('--burst', burst);
+  hero.style.setProperty('--laser-alpha', .85 * (1 - burst));
+  hero.style.setProperty('--mesh-alpha', 1 - phase(turnEnd, enamelEnd));
+  hero.style.setProperty('--guide', guide);
+  hero.classList.toggle('guide-visible', guide > 0);
+  guideParts.forEach(part => { part.inert = guide === 0; });
+}
+
+function tick(now) {
+  const step = reducedMotion.matches ? guideEnd : Math.min(now - lastFrame, 64);
+  lastFrame = now;
+  playhead += Math.sign(target - playhead) * Math.min(step, Math.abs(target - playhead));
+  renderScene();
+  frame = playhead === target ? 0 : requestAnimationFrame(tick);
 }
 
 function updateScan() {
   const offset = -stage.getBoundingClientRect().top;
-  const scan = Math.max(0, Math.min(1, offset / hero.offsetHeight));
-  hero.style.setProperty('--scroll-scan', (50 * scan) + '%');
+  const distance = scanDistance();
+  const scan = introComplete ? Math.max(0, Math.min(1, offset / distance)) : 0;
+  target = scan === 1 ? guideEnd : scan * scanEnd;
+  if (!frame) {
+    lastFrame = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
 }
+
 window.addEventListener('scroll', updateScan, { passive: true });
 window.addEventListener('resize', updateScan);
 updateScan();
