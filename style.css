@@ -251,3 +251,26 @@ dialog .services ul { color: inherit; }
   .letter { transform: none; }
 }
 
+/* Cap the native document scroll range during the turn. Upward scrolling stays native. */
+html.awaiting-treatments { overflow-y: auto; }
+.awaiting-treatments body {
+  height: calc(100vh + var(--scan-distance));
+  height: calc(100dvh + var(--scan-distance));
+  overflow: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tooth-guide { opacity: 1; }
+  .pin::before { opacity: clamp(0, calc(var(--guide, 0) * 5), 1); }
+  .pin::after {
+    transform-origin: right;
+    transform: scaleX(clamp(0, calc(var(--guide, 0) * 1.7), 1));
+  }
+  :is(.pin-enamel, .pin-implant)::after { transform-origin: left; }
+  .pin button {
+    --concealed: clamp(0%, calc((1 - var(--guide, 0)) * 140%), 100%);
+    clip-path: inset(0 0 0 var(--concealed) round 24px);
+  }
+  :is(.pin-enamel, .pin-implant) button {
+    clip-path: inset(0 var(--concealed) 0 0 round 24px);
+  }
+}

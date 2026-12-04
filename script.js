@@ -79,6 +79,12 @@ const enamelEnd = turnEnd + 180;
 const guideEnd = turnEnd + 680;
 // Round up so the native scroll limit can always reach the scan trigger.
 const scanDistance = () => Math.ceil(hero.offsetHeight * .95);
+let scrollGatePassed = false;
+
+function setScrollGate(active) {
+  root.classList.toggle('awaiting-treatments', active);
+  if (active) root.style.setProperty('--scan-distance', scanDistance() + 'px');
+}
 let target = 0;
 let playhead = 0;
 let frame = 0;
@@ -109,12 +115,19 @@ function tick(now) {
   lastFrame = now;
   playhead += Math.sign(target - playhead) * Math.min(step, Math.abs(target - playhead));
   renderScene();
+  if (playhead === guideEnd && !scrollGatePassed) {
+    scrollGatePassed = true;
+    setScrollGate(false);
+  }
   frame = playhead === target ? 0 : requestAnimationFrame(tick);
 }
 
 function updateScan() {
   const offset = -stage.getBoundingClientRect().top;
   const distance = scanDistance();
+  // Rearm only on returning to the scan, never while reading the sections below.
+  if (offset < distance - 1 && (!location.hash || location.hash === '#inicio')) scrollGatePassed = false;
+  setScrollGate(!scrollGatePassed);
   const scan = introComplete ? Math.max(0, Math.min(1, offset / distance)) : 0;
   target = scan === 1 ? guideEnd : scan * scanEnd;
   if (!frame) {
@@ -123,6 +136,9 @@ function updateScan() {
   }
 }
 
+// Honor direct section links and a position restored by browser history.
+scrollGatePassed = window.scrollY > scanDistance() ||
+  Boolean(location.hash && location.hash !== '#inicio');
 window.addEventListener('scroll', updateScan, { passive: true });
 window.addEventListener('resize', updateScan);
 updateScan();
