@@ -6,3 +6,22 @@
 .hero .header{height:59px;padding:0;background:transparent}.concept-a .header-cta{background:#fff;color:#0c659c}
 .hero{display:flex;flex-direction:column}.hero-center{height:auto;flex:1}.tooth-wrap{width:480px;height:540px;max-width:85vw;max-height:65vh}@media(max-width:700px){.tooth-wrap{width:360px;height:420px}}
 
+.brand {
+  display: inline-flex;
+  --logo-light: #fff;
+  --logo-face: #e0f5ff;
+  --logo-shade: #80bbd8;
+  --logo-edge: #427695;
+}
+.concept-b .brand {
+  --logo-light: #44a8d2;
+  --logo-face: #107ab3;
+  --logo-shade: #0b4f77;
+  --logo-edge: #073b60;
+}
+.brand-mark {
+  display: block;
+  width: clamp(45px, 4vw, 54px);
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgb(6 46 74 / 18%));
+}
