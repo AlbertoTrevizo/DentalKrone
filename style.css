@@ -194,3 +194,34 @@ dialog .services ul { color: inherit; }
   height: auto;
   filter: drop-shadow(0 2px 2px rgb(6 46 74 / 18%));
 }
+.floating-tooth { position: relative; top: 30px; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro="ready"] .floating-tooth {
+    animation: float-tooth 3.4s ease-in-out 1.55s infinite alternate;
+  }
+  .guide-visible .floating-tooth:has(.pin button:is(:hover, :focus-visible)) {
+    animation-play-state: paused;
+  }
+}
+@keyframes float-tooth {
+  from { transform: translateY(0); }
+  to { transform: translateY(-13px); }
+}
+
+.floating-tooth::before {
+  content: "";
+  position: absolute;
+  left: 25%; right: 25%; bottom: -1.5%;
+  height: 4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(3 34 54 / 28%), transparent 72%);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro="ready"] .floating-tooth::before {
+    animation: shadow-float 3.4s ease-in-out 1.55s infinite alternate;
+  }
+}
+@keyframes shadow-float {
+  to { transform: translateY(13px) scaleX(1.18); opacity: .72; }
+}
