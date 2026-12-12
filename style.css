@@ -299,3 +299,46 @@ html.awaiting-treatments { overflow-y: auto; }
 @media (max-width: 700px) { .hero-word { translate: 0 -25px; } }
 @media (max-height: 650px) { .tooth-wrap { max-height: 50svh; } }
 
+/* Proposal 2: the title flies into the logo, which then stays as a floating header. */
+.concept-b .scan-stage .hero { z-index: 3; }
+.concept-b .brand {
+  position: fixed;
+  top: 29px;
+  left: 5%;
+  align-items: center;
+  gap: 12px;
+  color: #15557e;
+}
+.concept-b .brand::before {
+  content: "";
+  position: absolute;
+  inset: -30px -62px -18px -5vw;
+  z-index: -1;
+  background: #f4fbfe;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 34px) 62%, calc(100% - 74px) 100%, 0 84%);
+  opacity: 0;
+  translate: 0 -12px;
+  transition: opacity .25s ease-out, translate .25s ease-out;
+}
+.past-hero .concept-b .brand::before { opacity: 1; translate: 0 0; }
+.wordmark {
+  font: 800 clamp(19px, 1.7vw, 25px)/1 Manrope, sans-serif;
+  letter-spacing: -.02em;
+  white-space: pre;
+  opacity: 0;
+}
+.wordmark span { display: inline-block; }
+.docked .wordmark { opacity: 1; }
+.concept-b .letter {
+  --e: calc(var(--out) * var(--out) * (3 - 2 * var(--out)));
+  transform-origin: 0 0;
+  transform: translate(calc(var(--dock-x, 0px) * var(--e)), calc(var(--dock-y, 0px) * var(--e)))
+    scale(calc(1 + (var(--dock-scale, 1) - 1) * var(--e)));
+  opacity: 1;
+}
+.concept-b .docked .letter { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .concept-b .letter { transform: none; opacity: calc(1 - var(--out)); }
+  .concept-b .brand::before { transition: none; }
+}
+

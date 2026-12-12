@@ -23,6 +23,37 @@ for (const word of words) {
   word.replaceChildren(...letters);
 }
 
+// Proposal 2: the title docks beside the logo, each letter landing on its small twin.
+const wordmark = hero.querySelector('.wordmark');
+if (wordmark) {
+  wordmark.replaceChildren(...Array.from(wordmark.textContent, character => {
+    const letter = document.createElement('span');
+    letter.textContent = character;
+    return letter;
+  }));
+}
+
+function measureDock() {
+  if (!wordmark || !introComplete) return;
+  const burst = hero.style.getPropertyValue('--burst');
+  hero.style.setProperty('--burst', 0);
+  const letters = hero.querySelectorAll('.letter');
+  const slots = Array.from(wordmark.children).filter(slot => slot.textContent.trim());
+  const heroTop = hero.getBoundingClientRect().top;
+  const from = Array.from(letters, letter => letter.getBoundingClientRect());
+  const to = slots.map(slot => slot.getBoundingClientRect());
+  const scale = parseFloat(getComputedStyle(wordmark).fontSize) / parseFloat(getComputedStyle(letters[0]).fontSize);
+  letters.forEach((letter, i) => {
+    letter.style.setProperty('--dock-x', to[i].left - from[i].left + 'px');
+    // The hero is pinned to the viewport top whenever the letters travel.
+    letter.style.setProperty('--dock-y', to[i].top - (from[i].top - heroTop) + 'px');
+    letter.style.setProperty('--dock-scale', scale);
+    // Leave from the left, so no letter catches up with the one ahead.
+    letter.style.setProperty('--lag', i * .011);
+  });
+  hero.style.setProperty('--burst', burst);
+}
+
 const guideParts = hero.querySelectorAll('.tooth-guide, .guide-heading, .guide-caption');
 const treatmentButtons = hero.querySelectorAll('[data-treatment]');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -47,13 +78,15 @@ async function startIntro() {
   const animations = hero.querySelector('.tooth-wrap').getAnimations();
   await Promise.allSettled(animations.map(animation => animation.finished));
   introComplete = true;
+  await document.fonts.ready;
+  measureDock();
   updateScan();
 }
 
 // One playhead owns all visual states. Changing direction only changes its target.
 const scanEnd = 620;
 const turnStart = scanEnd;
-const burstEnd = turnStart + 330;
+const burstEnd = turnStart + (wordmark ? 720 : 330);
 const turnEnd = turnStart + 1000;
 // Proposal 1 hops instead of turning, and the mesh becomes enamel at the top of the hop.
 const hops = document.body.classList.contains('concept-a');
@@ -87,6 +120,7 @@ function renderScene() {
   hero.style.setProperty('--mesh-alpha', 1 - phase(enamelStart, enamelEnd));
   hero.style.setProperty('--hop', turn);
   hero.style.setProperty('--guide', guide);
+  hero.classList.toggle('docked', burst === 1);
   hero.classList.toggle('guide-visible', guide > 0);
   guideParts.forEach(part => { part.inert = guide === 0; });
   window.toothSceneState = { turn, mesh: 1 - phase(enamelStart, enamelEnd), reduced: reducedMotion.matches };
@@ -108,6 +142,7 @@ function tick(now) {
 function updateScan() {
   const offset = -stage.getBoundingClientRect().top;
   const distance = scanDistance();
+  root.classList.toggle('past-hero', hero.getBoundingClientRect().bottom < 110);
   // Rearm only on returning to the scan, never while reading the sections below.
   if (offset < distance - 1 && (!location.hash || location.hash === '#inicio')) scrollGatePassed = false;
   setScrollGate(!scrollGatePassed);
@@ -123,6 +158,6 @@ function updateScan() {
 scrollGatePassed = window.scrollY > scanDistance() ||
   Boolean(location.hash && location.hash !== '#inicio');
 window.addEventListener('scroll', updateScan, { passive: true });
-window.addEventListener('resize', updateScan);
+window.addEventListener('resize', () => { measureDock(); updateScan(); });
 updateScan();
 startIntro();
