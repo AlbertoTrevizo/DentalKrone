@@ -27,7 +27,7 @@ const guideParts = hero.querySelectorAll('.tooth-guide, .guide-heading, .guide-c
 const treatmentButtons = hero.querySelectorAll('[data-treatment]');
 const sheet = hero.querySelector('.turn-sheet');
 const canvas = hero.querySelector('.turn-view canvas');
-const context = canvas.getContext('2d');
+const context = canvas?.getContext('2d');
 const columns = 12;
 const rows = 8;
 let lastView = -1;
@@ -57,7 +57,7 @@ let introComplete = false;
 async function startIntro() {
   const layers = hero.querySelectorAll('.tooth, .turn-sheet');
   await Promise.allSettled(Array.from(layers, layer => layer.decode()));
-  turnReady = context && sheet.naturalWidth > 0 && sheet.naturalHeight > 0;
+  turnReady = sheet && context && sheet.naturalWidth > 0 && sheet.naturalHeight > 0;
   if (turnReady) {
     canvas.width = sheet.naturalWidth / columns;
     canvas.height = sheet.naturalHeight / rows;
@@ -75,7 +75,10 @@ const scanEnd = 620;
 const turnStart = scanEnd;
 const burstEnd = turnStart + 330;
 const turnEnd = turnStart + 1000;
-const enamelEnd = turnEnd + 180;
+// Without a turn view the tooth hops, and the mesh becomes enamel at the top of the hop.
+const hops = !canvas;
+const enamelStart = hops ? turnStart + 360 : turnEnd;
+const enamelEnd = hops ? turnStart + 620 : turnEnd + 180;
 const guideEnd = turnEnd + 680;
 // Round up so the native scroll limit can always reach the scan trigger.
 const scanDistance = () => Math.ceil(hero.offsetHeight * .95);
@@ -102,7 +105,8 @@ function renderScene() {
   hero.style.setProperty('--scroll-scan', (50 * phase(0, scanEnd)) + '%');
   hero.style.setProperty('--burst', burst);
   hero.style.setProperty('--laser-alpha', .85 * (1 - burst));
-  hero.style.setProperty('--mesh-alpha', 1 - phase(turnEnd, enamelEnd));
+  hero.style.setProperty('--mesh-alpha', 1 - phase(enamelStart, enamelEnd));
+  hero.style.setProperty('--hop', turn);
   hero.style.setProperty('--guide', guide);
   hero.classList.toggle('turning', turning);
   hero.classList.toggle('guide-visible', guide > 0);

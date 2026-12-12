@@ -274,3 +274,30 @@ html.awaiting-treatments { overflow-y: auto; }
     clip-path: inset(0 var(--concealed) 0 0 round 24px);
   }
 }
+
+/* Proposal 1: the scroll playhead scrubs the hop through a negative delay, so it also rewinds. */
+@media (prefers-reduced-motion: no-preference) {
+  .concept-a .tooth-surfaces {
+    transform-origin: 50% 94%;
+    animation: tooth-hop 1s linear calc(var(--hop, 0) * -1s) both paused;
+  }
+  .concept-a[class] .floating-tooth::before {
+    animation: shadow-float 3.4s ease-in-out 1.55s infinite alternate,
+      shadow-hop 1s linear calc(var(--hop, 0) * -1s) both paused;
+  }
+}
+@keyframes tooth-hop {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  18% { transform: scale(1.07, .9); animation-timing-function: cubic-bezier(.2,.6,.35,1); }
+  48% { transform: translateY(-17%) rotate(-7deg) scale(.98, 1.03); animation-timing-function: cubic-bezier(.6,0,.85,.5); }
+  72% { transform: rotate(1deg) scale(.98, 1.03); animation-timing-function: ease-out; }
+  80% { transform: scale(1.06, .92); animation-timing-function: ease-in-out; }
+  91% { transform: translateY(-1.5%) scale(.99, 1.015); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@keyframes shadow-hop {
+  0%, 100% { scale: 1; }
+  18%, 80% { scale: 1.12 1; }
+  48% { scale: .6 .8; }
+}
+
