@@ -292,3 +292,10 @@ html.awaiting-treatments { overflow-y: auto; }
 .concept-b .tooth-3d-ready .tooth-3d { display: block; }
 .concept-b .tooth-3d-ready .tooth-surfaces { opacity: 0; } /* keeps the alt text exposed */
 
+/* Separate the title from the tooth: raise the letters, lower the crown. */
+.hero-word { translate: 0 -50px; }
+.floating-tooth { top: 46px; }
+.tooth-wrap { max-height: 59vh; }
+@media (max-width: 700px) { .hero-word { translate: 0 -25px; } }
+@media (max-height: 650px) { .tooth-wrap { max-height: 50svh; } }
+
