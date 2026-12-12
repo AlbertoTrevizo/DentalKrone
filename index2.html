@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dental Krone</title><meta name="description" content="Tratamientos y consultorio de Dental Krone.">
 <script>document.documentElement.dataset.intro = "loading"; window.toothSettled = new Promise(resolve => { window.settleTooth = resolve; });</script>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <script type="module" src="tooth3d.js" onerror="settleTooth()"></script>
@@ -29,7 +30,7 @@
     <use href="#krone-mark" fill="url(#enamel-light)"/>
   </svg>
   <span class="wordmark" aria-hidden="true">DENTAL KRONE</span>
-</a></header><div class="hero-center">
+</a><a class="cta header-call" href="tel:+526143434417">Agendar cita</a></header><div class="hero-center">
   <h1 class="hero-word" aria-label="Dental Krone"><span aria-hidden="true">DENTAL</span> <span aria-hidden="true">KRONE</span></h1>
   <div class="floating-tooth"><div class="tooth-wrap">
     <canvas class="tooth-3d" aria-hidden="true"></canvas>
@@ -66,5 +67,18 @@
     <p>Dr. Alejandro Ordóñez Sáenz</p>
   </div>
 </section>
+<section class="route" aria-label="Cómo llegar">
+  <div class="route-map"><div class="map" role="region" aria-label="Mapa de la ubicación de Dental Krone"></div></div>
+  <div class="route-copy">
+    <h3>Cómo llegar</h3>
+    <address>Melchor Ocampo 875, Viejo<br>31532 Cuauhtémoc, Chih.</address>
+    <p><a class="phone" href="tel:+526143434417">614 343 4417</a></p>
+    <div class="contact-actions">
+      <a class="cta" href="tel:+526143434417">Agendar cita</a>
+      <a class="map-link" href="https://maps.app.goo.gl/PZPibnTVX91XMiLN7" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    </div>
+  </div>
+</section>
 </main><footer><strong>DENTAL KRONE</strong><span>Dr. Alejandro Ordóñez Sáenz</span></footer>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script src="script.js"></script></body></html>

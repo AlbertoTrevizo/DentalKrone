@@ -161,3 +161,27 @@ window.addEventListener('scroll', updateScan, { passive: true });
 window.addEventListener('resize', () => { measureDock(); updateScan(); });
 updateScan();
 startIntro();
+
+// Street map with the logo as its pin. The address beside it works without the map.
+const mapElement = document.querySelector('.map');
+if (window.L) {
+  const place = [28.4102385, -106.8711837];
+  // On touch screens one finger keeps scrolling the page instead of getting caught in the map.
+  const map = L.map(mapElement, { scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomControl: false }).setView(place, 17);
+  L.control.zoom({ position: 'bottomleft', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  L.marker(place, {
+    title: 'Dental Krone',
+    alt: 'Dental Krone',
+    icon: L.divIcon({
+      className: 'map-pin',
+      iconSize: [58, 70],
+      iconAnchor: [29, 70],
+      html: '<svg viewBox="290 226 390 420" aria-hidden="true"><use href="#krone-mark" fill="#fff"/></svg>',
+    }),
+  }).addTo(map);
+  new ResizeObserver(() => map.invalidateSize()).observe(mapElement);
+}

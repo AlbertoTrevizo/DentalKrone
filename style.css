@@ -377,6 +377,69 @@ html.awaiting-treatments { overflow-y: auto; }
   .shards-copy { max-width: none; }
 }
 
+/* Contact details, shared by both proposals. */
+.cta {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 30px;
+  background: #0b699f;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.cta:hover { background: #084f79; }
+.concept-a .cta { background: #fff; color: #0c5684; }
+.concept-a .cta:hover { background: #d5ecf8; }
+.cta:focus-visible, .map-link:focus-visible, .phone:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.map { width: 100%; background: #dcebf2; isolation: isolate; font-family: inherit; }
+.map .leaflet-tile-pane { filter: grayscale(.8) sepia(.2) hue-rotate(168deg) saturate(1.25) brightness(1.03); }
+.map .leaflet-bar a { color: #0b527a; }
+.map-pin { filter: drop-shadow(0 4px 5px rgb(6 46 74 / 35%)); }
+.map-pin::before { content: ""; position: absolute; inset: 0; background: #0b699f; clip-path: polygon(8% 0, 92% 5%, 100% 68%, 64% 79%, 50% 100%, 38% 80%, 0 72%); }
+.map-pin svg { position: absolute; left: 14px; top: 9px; width: 30px; height: 37px; }
+:is(.map-content, .route-copy) h3 { font: 700 clamp(26px, 2.6vw, 38px)/1.1 Manrope, sans-serif; letter-spacing: -.04em; margin: 0 0 16px; }
+:is(.map-content, .route-copy) :is(address, p) { font-size: 17px; font-style: normal; line-height: 1.55; margin: 0 0 10px; color: inherit; }
+.phone { font-weight: 700; }
+.map-link { border-bottom: 1px solid; padding-bottom: 3px; font-size: 15px; font-weight: 600; }
+.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 22px; }
+
+/* The map keeps its own area, so its controls and credits are never covered. */
+.concept-a .map-card { display: flex; flex-direction: column; background: none; }
+.concept-a .map { flex: 1; min-height: 340px; }
+.concept-a .map-content { position: static; max-width: none; padding: 28px 32px 32px; color: var(--page-text); }
+
+.concept-b .header-call { position: fixed; top: 36px; right: 5%; }
+.route {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58% 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: 40px 5% 90px 0;
+  color: #12486c;
+}
+.route::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #f7fcfe; clip-path: polygon(53% 0, 100% 0, 100% 88%, 44% 72%); }
+/* Cut only where the embed has no controls: the top slope and the right edge. */
+.route-map { clip-path: polygon(0 0, 90% 7%, 100% 40%, 94% 68%, 100% 100%, 0 100%); }
+.route-map .map { height: clamp(420px, 62vh, 600px); }
+@media (max-width: 700px) {
+  .cta { padding: 12px 18px; }
+  .header-call { font-size: 13px; padding: 11px 15px; }
+  .concept-b .header-call { right: 20px; top: 38px; }
+  .concept-a .map-content { padding: 24px 20px 28px; }
+  .route { display: block; padding: 0 0 50px; }
+  .route::before { clip-path: polygon(42% 0, 100% 0, 100% 92%, 0 78%, 0 46%); }
+  .route-copy { padding: 34px 22px 0; }
+  .route-map .map { height: 400px; }
+}
+@media (max-width: 370px) {
+  .wordmark { font-size: 15px; }
+  .header-call { padding-inline: 11px; }
+}
+.concept-a footer, .concept-a footer strong { color: #c9e3f2; }
+
 /* Proposal 2: the dentist section mirrors the office facet, and their white planes join. */
 .concept-b .care {
   position: relative;
