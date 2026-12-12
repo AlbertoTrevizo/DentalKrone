@@ -25,22 +25,6 @@ for (const word of words) {
 
 const guideParts = hero.querySelectorAll('.tooth-guide, .guide-heading, .guide-caption');
 const treatmentButtons = hero.querySelectorAll('[data-treatment]');
-const sheet = hero.querySelector('.turn-sheet');
-const canvas = hero.querySelector('.turn-view canvas');
-const context = canvas?.getContext('2d');
-const columns = 12;
-const rows = 8;
-let lastView = -1;
-let turnReady = false;
-
-function drawView(view) {
-  if (view === lastView) return;
-  const {width, height} = canvas;
-  context.clearRect(0, 0, width, height);
-  context.drawImage(sheet, (view % columns) * width, Math.floor(view / columns) * height,
-                    width, height, 0, 0, width, height);
-  lastView = view;
-}
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 for (const button of treatmentButtons) {
   button.addEventListener('click', () => {
@@ -55,14 +39,10 @@ document.getElementById('more-treatments').addEventListener('click', () => {
 let introComplete = false;
 
 async function startIntro() {
-  const layers = hero.querySelectorAll('.tooth, .turn-sheet');
+  const layers = hero.querySelectorAll('.tooth');
   await Promise.allSettled(Array.from(layers, layer => layer.decode()));
-  turnReady = sheet && context && sheet.naturalWidth > 0 && sheet.naturalHeight > 0;
-  if (turnReady) {
-    canvas.width = sheet.naturalWidth / columns;
-    canvas.height = sheet.naturalHeight / rows;
-    drawView(0);
-  }
+  // Start with the 3D tooth when it arrives in time; never hold the page for it.
+  await Promise.race([window.toothSettled, new Promise(resolve => setTimeout(resolve, window.toothSettled ? 4000 : 0))]);
   root.dataset.intro = 'ready';
   const animations = hero.querySelector('.tooth-wrap').getAnimations();
   await Promise.allSettled(animations.map(animation => animation.finished));
@@ -75,8 +55,8 @@ const scanEnd = 620;
 const turnStart = scanEnd;
 const burstEnd = turnStart + 330;
 const turnEnd = turnStart + 1000;
-// Without a turn view the tooth hops, and the mesh becomes enamel at the top of the hop.
-const hops = !canvas;
+// Proposal 1 hops instead of turning, and the mesh becomes enamel at the top of the hop.
+const hops = document.body.classList.contains('concept-a');
 const enamelStart = hops ? turnStart + 360 : turnEnd;
 const enamelEnd = hops ? turnStart + 620 : turnEnd + 180;
 const guideEnd = turnEnd + 680;
@@ -101,17 +81,16 @@ function renderScene() {
   const burst = phase(turnStart, burstEnd);
   const turn = phase(turnStart, turnEnd);
   const guide = phase(turnEnd, guideEnd);
-  const turning = turnReady && turn > 0 && turn < 1 && !reducedMotion.matches;
   hero.style.setProperty('--scroll-scan', (50 * phase(0, scanEnd)) + '%');
   hero.style.setProperty('--burst', burst);
   hero.style.setProperty('--laser-alpha', .85 * (1 - burst));
   hero.style.setProperty('--mesh-alpha', 1 - phase(enamelStart, enamelEnd));
   hero.style.setProperty('--hop', turn);
   hero.style.setProperty('--guide', guide);
-  hero.classList.toggle('turning', turning);
   hero.classList.toggle('guide-visible', guide > 0);
   guideParts.forEach(part => { part.inert = guide === 0; });
-  if (turning) drawView(Math.round(turn * (columns * rows - 1)));
+  window.toothSceneState = { turn, mesh: 1 - phase(enamelStart, enamelEnd), reduced: reducedMotion.matches };
+  window.dispatchEvent(new Event('toothscenechange'));
 }
 
 function tick(now) {

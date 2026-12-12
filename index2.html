@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dental Krone</title><meta name="description" content="Tratamientos y consultorio de Dental Krone.">
-<script>document.documentElement.dataset.intro = "loading";</script>
+<script>document.documentElement.dataset.intro = "loading"; window.toothSettled = new Promise(resolve => { window.settleTooth = resolve; });</script>
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="tooth3d.js" onerror="settleTooth()"></script>
 </head>
 <body class="concept-b">
 
@@ -29,16 +31,12 @@
 </a></header><div class="hero-center">
   <h1 class="hero-word" aria-label="Dental Krone"><span aria-hidden="true">DENTAL</span> <span aria-hidden="true">KRONE</span></h1>
   <div class="floating-tooth"><div class="tooth-wrap">
+    <canvas class="tooth-3d" aria-hidden="true"></canvas>
     <div class="tooth-surfaces">
 
 
       <img class="tooth tooth-b" src="images/krone-esmalte.jpg" alt="Diente con la K de Dental Krone">
       <img class="tooth tooth-b tooth-grid" src="images/krone-completo.jpg" alt="">
-    </div>
-    <div class="turn-view" aria-hidden="true">
-      <canvas></canvas>
-
-      <img class="turn-sheet turn-b" src="images/turn-b.webp" alt="">
     </div>
     <div class="tooth-guide" inert>
       <div class="pin pin-cleaning"><button type="button" data-treatment="limpieza" aria-pressed="true">Limpiezas dentales</button></div>
