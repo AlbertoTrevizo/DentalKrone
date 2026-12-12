@@ -23,24 +23,39 @@ for (const word of words) {
   word.replaceChildren(...letters);
 }
 
+// Proposal 2: the title docks beside the logo, each letter landing on its small twin.
+const wordmark = hero.querySelector('.wordmark');
+if (wordmark) {
+  wordmark.replaceChildren(...Array.from(wordmark.textContent, character => {
+    const letter = document.createElement('span');
+    letter.textContent = character;
+    return letter;
+  }));
+}
+
+function measureDock() {
+  if (!wordmark || !introComplete) return;
+  const burst = hero.style.getPropertyValue('--burst');
+  hero.style.setProperty('--burst', 0);
+  const letters = hero.querySelectorAll('.letter');
+  const slots = Array.from(wordmark.children).filter(slot => slot.textContent.trim());
+  const heroTop = hero.getBoundingClientRect().top;
+  const from = Array.from(letters, letter => letter.getBoundingClientRect());
+  const to = slots.map(slot => slot.getBoundingClientRect());
+  const scale = parseFloat(getComputedStyle(wordmark).fontSize) / parseFloat(getComputedStyle(letters[0]).fontSize);
+  letters.forEach((letter, i) => {
+    letter.style.setProperty('--dock-x', to[i].left - from[i].left + 'px');
+    // The hero is pinned to the viewport top whenever the letters travel.
+    letter.style.setProperty('--dock-y', to[i].top - (from[i].top - heroTop) + 'px');
+    letter.style.setProperty('--dock-scale', scale);
+    // Leave from the left, so no letter catches up with the one ahead.
+    letter.style.setProperty('--lag', i * .011);
+  });
+  hero.style.setProperty('--burst', burst);
+}
+
 const guideParts = hero.querySelectorAll('.tooth-guide, .guide-heading, .guide-caption');
 const treatmentButtons = hero.querySelectorAll('[data-treatment]');
-const sheet = hero.querySelector('.turn-sheet');
-const canvas = hero.querySelector('.turn-view canvas');
-const context = canvas.getContext('2d');
-const columns = 12;
-const rows = 8;
-let lastView = -1;
-let turnReady = false;
-
-function drawView(view) {
-  if (view === lastView) return;
-  const {width, height} = canvas;
-  context.clearRect(0, 0, width, height);
-  context.drawImage(sheet, (view % columns) * width, Math.floor(view / columns) * height,
-                    width, height, 0, 0, width, height);
-  lastView = view;
-}
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 for (const button of treatmentButtons) {
   button.addEventListener('click', () => {
@@ -55,27 +70,28 @@ document.getElementById('more-treatments').addEventListener('click', () => {
 let introComplete = false;
 
 async function startIntro() {
-  const layers = hero.querySelectorAll('.tooth, .turn-sheet');
+  const layers = hero.querySelectorAll('.tooth');
   await Promise.allSettled(Array.from(layers, layer => layer.decode()));
-  turnReady = context && sheet.naturalWidth > 0 && sheet.naturalHeight > 0;
-  if (turnReady) {
-    canvas.width = sheet.naturalWidth / columns;
-    canvas.height = sheet.naturalHeight / rows;
-    drawView(0);
-  }
+  // Start with the 3D tooth when it arrives in time; never hold the page for it.
+  await Promise.race([window.toothSettled, new Promise(resolve => setTimeout(resolve, window.toothSettled ? 4000 : 0))]);
   root.dataset.intro = 'ready';
   const animations = hero.querySelector('.tooth-wrap').getAnimations();
   await Promise.allSettled(animations.map(animation => animation.finished));
   introComplete = true;
+  await document.fonts.ready;
+  measureDock();
   updateScan();
 }
 
 // One playhead owns all visual states. Changing direction only changes its target.
 const scanEnd = 620;
 const turnStart = scanEnd;
-const burstEnd = turnStart + 330;
+const burstEnd = turnStart + (wordmark ? 720 : 330);
 const turnEnd = turnStart + 1000;
-const enamelEnd = turnEnd + 180;
+// Proposal 1 hops instead of turning, and the mesh becomes enamel at the top of the hop.
+const hops = document.body.classList.contains('concept-a');
+const enamelStart = hops ? turnStart + 360 : turnEnd;
+const enamelEnd = hops ? turnStart + 620 : turnEnd + 180;
 const guideEnd = turnEnd + 680;
 // Round up so the native scroll limit can always reach the scan trigger.
 const scanDistance = () => Math.ceil(hero.offsetHeight * .95);
@@ -98,16 +114,17 @@ function renderScene() {
   const burst = phase(turnStart, burstEnd);
   const turn = phase(turnStart, turnEnd);
   const guide = phase(turnEnd, guideEnd);
-  const turning = turnReady && turn > 0 && turn < 1 && !reducedMotion.matches;
   hero.style.setProperty('--scroll-scan', (50 * phase(0, scanEnd)) + '%');
   hero.style.setProperty('--burst', burst);
   hero.style.setProperty('--laser-alpha', .85 * (1 - burst));
-  hero.style.setProperty('--mesh-alpha', 1 - phase(turnEnd, enamelEnd));
+  hero.style.setProperty('--mesh-alpha', 1 - phase(enamelStart, enamelEnd));
+  hero.style.setProperty('--hop', turn);
   hero.style.setProperty('--guide', guide);
-  hero.classList.toggle('turning', turning);
+  hero.classList.toggle('docked', burst === 1);
   hero.classList.toggle('guide-visible', guide > 0);
   guideParts.forEach(part => { part.inert = guide === 0; });
-  if (turning) drawView(Math.round(turn * (columns * rows - 1)));
+  window.toothSceneState = { turn, mesh: 1 - phase(enamelStart, enamelEnd), reduced: reducedMotion.matches };
+  window.dispatchEvent(new Event('toothscenechange'));
 }
 
 function tick(now) {
@@ -125,6 +142,7 @@ function tick(now) {
 function updateScan() {
   const offset = -stage.getBoundingClientRect().top;
   const distance = scanDistance();
+  root.classList.toggle('past-hero', hero.getBoundingClientRect().bottom < 110);
   // Rearm only on returning to the scan, never while reading the sections below.
   if (offset < distance - 1 && (!location.hash || location.hash === '#inicio')) scrollGatePassed = false;
   setScrollGate(!scrollGatePassed);
@@ -140,6 +158,30 @@ function updateScan() {
 scrollGatePassed = window.scrollY > scanDistance() ||
   Boolean(location.hash && location.hash !== '#inicio');
 window.addEventListener('scroll', updateScan, { passive: true });
-window.addEventListener('resize', updateScan);
+window.addEventListener('resize', () => { measureDock(); updateScan(); });
 updateScan();
 startIntro();
+
+// Street map with the logo as its pin. The address beside it works without the map.
+const mapElement = document.querySelector('.map');
+if (window.L) {
+  const place = [28.4102385, -106.8711837];
+  // On touch screens one finger keeps scrolling the page instead of getting caught in the map.
+  const map = L.map(mapElement, { scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomControl: false }).setView(place, 17);
+  L.control.zoom({ position: 'bottomleft', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  L.marker(place, {
+    title: 'Dental Krone',
+    alt: 'Dental Krone',
+    icon: L.divIcon({
+      className: 'map-pin',
+      iconSize: [58, 70],
+      iconAnchor: [29, 70],
+      html: '<svg viewBox="290 226 390 420" aria-hidden="true"><use href="#krone-mark" fill="#fff"/></svg>',
+    }),
+  }).addTo(map);
+  new ResizeObserver(() => map.invalidateSize()).observe(mapElement);
+}
