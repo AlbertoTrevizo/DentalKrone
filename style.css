@@ -472,3 +472,26 @@ html.awaiting-treatments { overflow-y: auto; }
 }
 /* Overlap by a pixel: fractional heights would show a hairline between the planes. */
 .shards, .route { margin-top: -1px; }
+
+/* The dentist: details on the left, large portrait on the right. */
+.dentist {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 46%);
+  align-items: center;
+  gap: 6%;
+  padding: 90px 7% 0;
+}
+.dentist-copy h2 { font: 700 clamp(38px, 4.8vw, 76px)/1.04 Manrope, sans-serif; letter-spacing: -.05em; margin: 0 0 18px; text-wrap: balance; }
+.dentist-role { font-size: clamp(20px, 1.8vw, 26px); margin: 0 0 28px; }
+/* The cutout is cropped at the waist, so it always stands on the bottom edge of the section. */
+.dentist-photo { align-self: end; }
+.dentist-photo img { display: block; width: 100%; max-width: 580px; height: auto; margin-inline: auto; }
+/* Proposal 1: the waist fades into the page instead of ending in a hard cut. */
+.concept-a .dentist-photo { mask-image: linear-gradient(#000 78%, transparent); }
+.concept-b .dentist { color: #12486c; }
+@media (max-width: 700px) {
+  .dentist { display: block; padding: 60px 22px 0; }
+  .dentist-photo { margin-top: 44px; }
+  .concept-b .dentist { padding-top: 120px; }
+}
