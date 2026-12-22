@@ -54,7 +54,7 @@ function measureDock() {
   hero.style.setProperty('--burst', burst);
 }
 
-const guideParts = hero.querySelectorAll('.tooth-guide, .guide-heading, .guide-caption');
+const guideParts = hero.querySelectorAll('.tooth-guide, .guide-heading, .guide-caption, .treatments-panel');
 const treatmentButtons = hero.querySelectorAll('[data-treatment]');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 for (const button of treatmentButtons) {
@@ -66,6 +66,13 @@ for (const button of treatmentButtons) {
 document.getElementById('more-treatments').addEventListener('click', () => {
   document.getElementById('all-treatments').showModal();
 });
+
+// Proposal 2: a second copy of each list lets its strip loop without a seam.
+for (const track of hero.querySelectorAll('.strip-track')) {
+  const copy = track.firstElementChild.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  track.append(copy);
+}
 
 let introComplete = false;
 

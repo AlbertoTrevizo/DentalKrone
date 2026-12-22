@@ -10,6 +10,22 @@
 <script type="module" src="tooth3d.js" onerror="settleTooth()"></script>
 </head>
 <body class="concept-b">
+<svg class="icon-sprite" width="0" height="0" aria-hidden="true">
+  <defs><path id="i-tooth" d="M30 17c-4-2-8-4-12-3-7 1-10 7-9 14 1 5 3 8 4 13 1 6 2 15 6 16 5 1 4-14 11-14s6 15 11 14c4-1 5-10 6-16 1-5 3-8 4-13 1-7-2-13-9-14-4-1-8 1-12 3z"/></defs>
+  <symbol id="i-limpieza" viewBox="0 0 66 62"><mask id="m-plus" maskUnits="userSpaceOnUse" x="0" y="0" width="66" height="62"><path fill="#fff" stroke="none" d="M0 0h66v62H0z"/><circle cx="50" cy="42" r="11" fill="#000" stroke="none"/></mask><g mask="url(#m-plus)"><use href="#i-tooth"/></g><circle cx="50" cy="42" r="11"/><path d="M50 36.5v11M44.5 42h11"/></symbol>
+  <symbol id="i-extraccion" viewBox="0 0 66 62"><use href="#i-tooth" transform="translate(6.6 13) scale(.78)"/><path d="M30 19V4M24 10l6-6 6 6"/></symbol>
+  <symbol id="i-resina" viewBox="0 0 66 62"><use href="#i-tooth"/><path d="M20 14c1 8 5 6 7 10s8 2 9-2 4-3 5-8"/></symbol>
+  <symbol id="i-endodoncia" viewBox="0 0 66 62"><use href="#i-tooth"/><path d="M19 49c0-14 2-23 11-23s11 9 11 23"/></symbol>
+  <symbol id="i-cirugia" viewBox="0 0 66 62"><path d="M3 15c10-7 18 5 29 0s19-6 29 0"/><use href="#i-tooth" transform="rotate(-32 32 41) translate(10.5 15) scale(.7)"/></symbol>
+  <symbol id="i-carilla-resina" viewBox="0 0 66 62"><use href="#i-tooth"/><path d="M53 15c7 8 3 17 0 26"/></symbol>
+  <symbol id="i-carilla-porcelana" viewBox="0 0 66 62"><use href="#i-tooth"/><path d="M55 21c4 7 1 14-2 21"/><path d="M56 2c.8 5 2 6.2 7 7-5 .8-6.2 2-7 7-.8-5-2-6.2-7-7 5-.8 6.2-2 7-7z"/></symbol>
+  <symbol id="i-blanqueamiento" viewBox="0 0 66 62"><use href="#i-tooth"/><path d="M56 2c.8 5 2 6.2 7 7-5 .8-6.2 2-7 7-.8-5-2-6.2-7-7 5-.8 6.2-2 7-7z"/></symbol>
+  <symbol id="i-removible" viewBox="0 0 66 62"><path d="M8 34V20a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v15"/><path d="M25 34V20a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v15"/><path d="M42 34V20a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v15"/><path d="M4 32c8 5 48 5 56 0 1 22-57 22-56 0z"/></symbol>
+  <symbol id="i-implante" viewBox="0 0 66 62"><path d="M18 22c-5-6-4-17 5-18 4 0 6 2 9 2s5-2 9-2c9 1 10 12 5 18-2 3-3 5-4 7H22c-1-2-2-4-4-7z"/><path d="M23 29v5h18v-5M22 39h20M24 45h16M26 51h12M29 57h6M25 34l3 23M39 34l-3 23"/></symbol>
+  <symbol id="i-corona-metal" viewBox="0 0 66 62"><path d="M18 22c-5-6-4-17 5-18 4 0 6 2 9 2s5-2 9-2c9 1 10 12 5 18-2 3-3 5-4 7H22c-1-2-2-4-4-7z"/><path d="M19 23h26M25 38h14l4 20H21z"/></symbol>
+  <symbol id="i-corona-estetica" viewBox="0 0 66 62"><path d="M18 22c-5-6-4-17 5-18 4 0 6 2 9 2s5-2 9-2c9 1 10 12 5 18-2 3-3 5-4 7H22c-1-2-2-4-4-7z"/><path d="M25 38h14l4 20H21z"/><path d="M55 29c.7 4 2 5.3 6 6-4 .7-5.3 2-6 6-.7-4-2-5.3-6-6 4-.7 5.3-2 6-6z"/></symbol>
+  <symbol id="i-puente" viewBox="0 0 66 62"><path d="M5 30c-3-8 0-16 6-16 4 0 5 2 10 2s6-2 11-2 6 2 11 2 6-2 10-2c6 0 9 8 6 16-2 6-2 20-6 20s-3-12-5-12-2 12-6 12-3-12-4-20H26c-1 8 0 20-4 20s-4-12-6-12-1 12-5 12-4-14-6-20z"/><path d="M23 16v14M41 16v14"/></symbol>
+</svg>
 
 <main>
 <div class="scan-stage">
@@ -40,17 +56,30 @@
       <img class="tooth tooth-b" src="images/krone-esmalte.jpg" alt="Diente con la K de Dental Krone">
       <img class="tooth tooth-b tooth-grid" src="images/krone-completo.jpg" alt="">
     </div>
-    <div class="tooth-guide" inert>
-      <div class="pin pin-cleaning"><button type="button" data-treatment="limpieza" aria-pressed="true">Limpiezas dentales</button></div>
-      <div class="pin pin-enamel"><button type="button" data-treatment="blanqueamiento" aria-pressed="false">Blanqueamiento</button></div>
-      <div class="pin pin-root"><button type="button" data-treatment="extraccion" aria-pressed="false">Extracciones dentales</button></div>
-      <div class="pin pin-implant"><button type="button" data-treatment="implante" aria-pressed="false">Implantes dentales con corona</button></div>
-    </div>
     <div class="scan-line" aria-hidden="true"></div>
   </div></div>
-  <div class="guide-heading" inert><h2>Tratamientos</h2></div>
-  <div class="guide-caption" inert>
-    <button type="button" id="more-treatments">Ver más tratamientos</button>
+  <div class="treatments-panel" inert>
+    <h2>Tratamientos</h2>
+    <div class="strip"><div class="strip-track"><ul>
+      <li><svg aria-hidden="true"><use href="#i-limpieza"/></svg><span>Limpiezas dentales</span></li>
+      <li><svg aria-hidden="true"><use href="#i-carilla-porcelana"/></svg><span>Carillas de porcelana</span></li>
+      <li><svg aria-hidden="true"><use href="#i-implante"/></svg><span>Implantes dentales + corona</span></li>
+      <li><svg aria-hidden="true"><use href="#i-endodoncia"/></svg><span>Endodoncias</span></li>
+      <li><svg aria-hidden="true"><use href="#i-corona-estetica"/></svg><span>Coronas estéticas (Emax y zirconia)</span></li>
+      <li><svg aria-hidden="true"><use href="#i-extraccion"/></svg><span>Extracciones dentales</span></li>
+      <li><svg aria-hidden="true"><use href="#i-removible"/></svg><span>Prótesis removible</span></li>
+    </ul></div></div>
+    <div class="strip"><div class="strip-track"><ul>
+      <li><svg aria-hidden="true"><use href="#i-blanqueamiento"/></svg><span>Blanqueamiento</span></li>
+      <li><svg aria-hidden="true"><use href="#i-puente"/></svg><span>Puentes fijos</span></li>
+      <li><svg aria-hidden="true"><use href="#i-resina"/></svg><span>Resinas estéticas</span></li>
+      <li><svg aria-hidden="true"><use href="#i-cirugia"/></svg><span>Cirugía de muelas del juicio</span></li>
+      <li><svg aria-hidden="true"><use href="#i-carilla-resina"/></svg><span>Carillas de resina</span></li>
+      <li><svg aria-hidden="true"><use href="#i-corona-metal"/></svg><span>Coronas de metal porcelana</span></li>
+    </ul></div></div>
+    <div class="strip-actions">
+      <button type="button" id="more-treatments">Ver lista completa</button>
+    </div>
   </div>
 </div></section>
 

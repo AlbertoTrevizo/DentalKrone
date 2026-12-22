@@ -34,8 +34,7 @@ try {
   const group = new THREE.Group();
   scene.add(group);
   const uniforms = { scanY: { value: .5 }, meshAmount: { value: 1 }, canvasHeight: { value: 1 } };
-  const enamel = 0xd3dee7;
-  const material = new THREE.MeshPhysicalMaterial({ color: enamel, roughness: .3, clearcoat: 1, clearcoatRoughness: .08 });
+  const material = new THREE.MeshPhysicalMaterial({ color: 0xd3dee7, roughness: .3, clearcoat: 1, clearcoatRoughness: .08 });
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, uniforms);
     const patch = (stage, chunk, code) => {
@@ -101,15 +100,15 @@ try {
     const eased = state.turn * state.turn * (3 - 2 * state.turn);
     group.rotation.y = restAngle + (state.reduced ? 0 : eased * Math.PI * 2);
     uniforms.meshAmount.value = state.mesh;
-    material.color.set(hero.dataset.selected === 'blanqueamiento' ? 0xf4f9fc : enamel);
     renderer.render(scene, camera);
   }
   function resize() {
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
+    // Layout size, not the rect: the tooth is scaled down beside the treatments on phones.
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (!width || !height) return;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(rect.width, rect.height, false);
-    const aspect = rect.width / rect.height;
+    renderer.setSize(width, height, false);
+    const aspect = width / height;
     // Fit the height, or the widest diagonal of the turn on narrow screens.
     const halfHeight = Math.max(.86, .75 / aspect);
     camera.left = -halfHeight * aspect; camera.right = halfHeight * aspect;
@@ -121,7 +120,6 @@ try {
   canvas.addEventListener('webglcontextrestored', () => { hero.classList.add('tooth-3d-ready'); resize(); });
   window.addEventListener('toothscenechange', render);
   window.addEventListener('resize', resize);
-  hero.addEventListener('click', render);
   new GLTFLoader().load('models/molar.glb', gltf => {
     gltf.scene.traverse(object => { if (object.isMesh) object.material = material; });
     group.add(gltf.scene);
