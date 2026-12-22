@@ -340,39 +340,10 @@ html.awaiting-treatments { overflow-y: auto; }
   .concept-b .brand::before { transition: none; }
 }
 
-/* Proposal 2: the office photo is a broken facet, cut with the angles of the K. */
-.shards {
-  position: relative;
-  display: grid;
-  align-items: end;
-  min-height: max(660px, 100svh);
-  padding: 120px 5% 150px;
-  overflow: hidden;
-}
-.shards::before, .shards::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #f7fcfe; }
-.shards::before { clip-path: polygon(0 12%, 62% 0, 100% 0, 100% 68%, 80.3% 80%, 0 33%); }
-.shards::after { clip-path: polygon(54% 92%, 100% 83%, 100% 100%, 53% 100%); }
-.shards-photo {
-  position: absolute;
-  top: 7%; right: 0;
-  width: 59%; height: 73%;
-  clip-path: polygon(0 1.5%, 100% 0, 100% 82%, 66.6% 100%, 7% 74%, 16% 39%);
-}
-.shards-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
-.shards-copy { position: relative; max-width: 40%; color: #12486c; }
-.shards-copy h2 { font: 700 clamp(42px, 5.6vw, 88px)/1 Manrope, sans-serif; letter-spacing: -.055em; margin: 0 0 28px; }
-.shards-copy p { font-size: 18px; line-height: 1.5; margin: 0 0 6px; }
 .concept-b footer { color: #2b5f7f; }
 @media (max-width: 700px) {
   .concept-b .brand { left: 20px; gap: 9px; }
   .concept-b .brand::before { left: -20px; }
-  .shards { display: block; min-height: 0; padding: 0 22px 150px; }
-  .shards::before { clip-path: polygon(0 6%, 58% 0, 100% 0, 100% 52%, 0 40%); }
-  .shards::after { clip-path: polygon(46% 91%, 100% 82%, 100% 100%, 42% 100%); }
-  .shards-photo { position: relative; top: auto; width: auto; height: 108vw; max-height: 560px; margin: 0 -22px 34px 0; padding-top: 0; translate: 0 34px; margin-bottom: 76px;
-    clip-path: polygon(0 5%, 100% 0, 100% 84%, 62% 100%, 4% 80%, 13% 42%); }
-  .shards-photo img { object-position: 48% 50%; }
-  .shards-copy { max-width: none; }
 }
 
 /* Contact details, shared by both proposals. */
@@ -409,67 +380,17 @@ html.awaiting-treatments { overflow-y: auto; }
 .concept-a .map-content { position: static; max-width: none; padding: 28px 32px 32px; color: var(--page-text); }
 
 .concept-b .header-call { position: fixed; top: 36px; right: 5%; }
-.route {
-  position: relative;
-  display: grid;
-  grid-template-columns: 58% 1fr;
-  align-items: center;
-  gap: 6%;
-  padding: 40px 5% 90px 0;
-  color: #12486c;
-}
-.route::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #f7fcfe; clip-path: polygon(53% 0, 100% 0, 100% 88%, 44% 72%); }
-/* Cut only where the embed has no controls: the top slope and the right edge. */
-.route-map { clip-path: polygon(0 0, 90% 7%, 100% 40%, 94% 68%, 100% 100%, 0 100%); }
-.route-map .map { height: clamp(420px, 62vh, 600px); }
 @media (max-width: 700px) {
   .cta { padding: 12px 18px; }
   .header-call { font-size: 13px; padding: 11px 15px; }
   .concept-b .header-call { right: 20px; top: 38px; }
   .concept-a .map-content { padding: 24px 20px 28px; }
-  .route { display: block; padding: 0 0 50px; }
-  .route::before { clip-path: polygon(42% 0, 100% 0, 100% 92%, 0 78%, 0 46%); }
-  .route-copy { padding: 34px 22px 0; }
-  .route-map .map { height: 400px; }
 }
 @media (max-width: 370px) {
   .wordmark { font-size: 15px; }
   .header-call { padding-inline: 11px; }
 }
 .concept-a footer, .concept-a footer strong { color: #c9e3f2; }
-
-/* Proposal 2: the dentist section mirrors the office facet, and their white planes join. */
-.concept-b .care {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  min-height: max(620px, 94svh);
-  overflow: hidden;
-  background: transparent;
-}
-.concept-b .care::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #f7fcfe; clip-path: polygon(34% 13%, 100% 3%, 100% 100%, 62% 100%); }
-.concept-b .care-photo {
-  position: absolute;
-  top: 5%; left: 0;
-  width: 59%; height: 84%;
-  min-height: 0;
-  background-position: 46% 50%;
-  clip-path: polygon(0 0, 100% 3%, 85% 41%, 94% 75%, 36% 100%, 0 84%);
-}
-.concept-b .care-copy { position: relative; margin-left: 60%; padding: 0 5% 0 0; color: #12486c; }
-.concept-b .care-copy h2 { font: 700 clamp(42px, 5.6vw, 88px)/1 Manrope, sans-serif; letter-spacing: -.055em; margin: 0 0 28px; }
-.concept-b .care-copy .doctor { margin: 0; font-size: 18px; font-weight: 400; letter-spacing: 0; line-height: 1.5; }
-.concept-b .care-copy .doctor-line { display: none; }
-@media (max-width: 700px) {
-  .concept-b .care { display: block; min-height: 0; padding-bottom: 60px; }
-  .concept-b .care::before { clip-path: polygon(0 52%, 100% 30%, 100% 100%, 58% 100%, 0 88%); }
-  .concept-b .care-photo { position: relative; top: auto; width: auto; height: 100vw; max-height: 520px; margin-right: 22px; background-position: 47% 50%;
-    clip-path: polygon(0 0, 100% 5%, 88% 42%, 97% 80%, 40% 100%, 0 86%); }
-  .concept-b .care-copy { margin: 36px 0 0; padding: 0 22px; }
-}
-/* Overlap by a pixel: fractional heights would show a hairline between the planes. */
-.shards, .route { margin-top: -1px; }
 
 /* The dentist: details on the left, large portrait on the right. */
 .dentist {
@@ -549,4 +470,43 @@ html.awaiting-treatments { overflow-y: auto; }
   .strip { overflow-x: auto; }
   .strip-track { animation: none; }
   .strip [aria-hidden="true"]:is(ul) { display: none; }
+}
+
+/* Proposal 2: three equal rows, photo and copy level with each other. Only the seam between them leans,
+   54% to 46% and back, so it runs on from row to row like the strokes of the K. */
+.concept-b .care, .shards, .route {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: clamp(480px, 76svh, 760px);
+  color: #12486c;
+  background: #f7fcfe;
+}
+.concept-b .care-photo, .shards-photo, .route-map { position: absolute; inset: 0 auto 0 0; width: 54%; min-height: 0; clip-path: polygon(0 0, 100% 0, 85.2% 100%, 0 100%); }
+.shards-photo { inset: 0 0 0 auto; clip-path: polygon(0 0, 100% 0, 100% 100%, 14.8% 100%); }
+.concept-b .care-photo { background-position: 52% 50%; }
+.shards-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
+.route-map .map { height: 100%; }
+.concept-b .care-copy, .route-copy { grid-column: 2; padding: 60px 14% 60px 18%; }
+.shards-copy { padding: 60px 14%; }
+:is(.concept-b .care-copy, .shards-copy) h2 { font: 700 clamp(38px, 4.8vw, 76px)/1.04 Manrope, sans-serif; letter-spacing: -.05em; margin: 0 0 18px; }
+.shards-copy p, .concept-b .care-copy .doctor { font-size: 18px; font-weight: 400; letter-spacing: 0; line-height: 1.5; margin: 0; }
+.concept-b .care-copy .doctor-line { display: none; }
+/* One gentle slant opens the block, in front of the dentist's waist, and its parallel closes it. */
+.concept-b .care { --slant: 44px; margin-top: calc(var(--slant) * -1); clip-path: polygon(0 0, 100% var(--slant), 100% 100%, 0 100%); }
+.route { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 44px)); }
+/* Keep the map controls and credits clear of the cuts. */
+.route .leaflet-left { bottom: 44px; }
+.route .leaflet-right { right: 16%; bottom: 26px; }
+@media (max-width: 700px) {
+  .concept-b .care, .shards, .route { display: block; min-height: 0; }
+  .concept-b .care { --slant: 20px; }
+  .concept-b .care-photo, .shards-photo, .route-map { position: relative; inset: auto; width: auto; height: 84vw; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), 0 100%); }
+  .shards-photo { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 20px)); }
+  .route-map { clip-path: none; }
+  .concept-b .care-copy, .shards-copy, .route-copy { padding: 34px 22px 52px; }
+  .route { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 20px)); }
+  .route .leaflet-left { bottom: 0; }
+  .route .leaflet-right { right: 0; bottom: 0; }
 }
