@@ -455,16 +455,17 @@ html.awaiting-treatments { overflow-y: auto; }
   .strip span { font-size: 15px; }
   .strip-actions { margin-top: 14px; }
 }
-/* No room side by side: the tooth moves up and the strips sit below it. */
-@media (max-width: 900px) {
-  .concept-b .floating-tooth { translate: 0 calc(var(--side) * -31svh); scale: calc(1 - .42 * var(--side)); }
+/* No room side by side: the tooth moves up and the strips sit below it.
+   Both are laid out from the same centre, so a fixed shift centres the tooth above the title. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .concept-b .floating-tooth { translate: 0 calc(var(--side) * var(--lift, -215px)); scale: calc(1 - var(--shrink, .2) * var(--side)); }
   .treatments-panel { left: -7%; right: -7%; top: auto; bottom: 0; translate: 0 calc((1 - var(--guide, 0)) * 60px); }
-  .treatments-panel h2 { font-size: clamp(28px, 5vw, 44px); text-align: left; margin: 0 0 18px 28px; }
+  .treatments-panel h2 { font-size: clamp(28px, 5vw, 44px); text-align: left; margin: 0 0 18px max(28px, 6.2vw); }
   .strip + .strip { margin-top: 16px; }
   .strip li { width: max(140px, 18vw); padding: 0 10px; }
   .strip svg { width: 54px; height: 51px; margin-bottom: 6px; }
   .strip span { font-size: 15px; }
-  .strip-actions { margin: 14px 0 0 28px; text-align: left; }
+  .strip-actions { margin: 14px 0 0 max(28px, 6.2vw); text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
   .strip { overflow-x: auto; }
@@ -488,7 +489,8 @@ html.awaiting-treatments { overflow-y: auto; }
 /* The pixel of overlap hides the hairline that fractional heights leave between the rows. */
 .route { margin-top: -1px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 44px)); }
 .concept-b .care-photo, .route-photo { position: absolute; inset: 0 auto 0 0; width: 54%; min-height: 0; clip-path: polygon(0 0, 100% 0, 85.2% 100%, 0 100%); }
-.concept-b .care-photo { background-position: 52% 50%; }
+/* Cropped copy: no window size can show a slice of the logo printed on the original. */
+.concept-b .care-photo { background-image: url('images/consulta-sin-logo.webp'); background-position: 36% 50%; }
 .route-photo { inset: 0 0 0 auto; clip-path: polygon(0 0, 100% 0, 100% 100%, 14.8% 100%); }
 .route-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
 .concept-b .care-copy { grid-column: 2; padding: 60px 14% 60px 18%; }
@@ -521,4 +523,51 @@ html.awaiting-treatments { overflow-y: auto; }
 @media (max-width: 700px) {
   .concept-a .care { padding: 40px 22px 0; }
   .concept-a .care-copy { padding: 36px 0 20px; }
+}
+
+/* Phones and tablets, both proposals. */
+@media (max-width: 700px) {
+  /* The title is 6.45 times as wide as its font size: fit it between the margins. */
+  .hero .hero-word { font-size: calc((100vw - 44px) / 6.45); }
+  .guide-heading { top: 14px; }
+  .pin-cleaning button { white-space: normal; width: 105px; }
+  .pin-enamel { left: 57%; }
+  .services article:nth-child(n) { padding-left: 0; }
+  footer { padding-inline: 22px; }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .concept-b .care { min-height: 62vw; }
+  .route-info { min-height: 84vw; }
+}
+@media (max-width: 900px) and (max-height: 820px) and (orientation: portrait) { .concept-b { --shrink: .38; } }
+@media (max-width: 900px) and (max-height: 720px) and (orientation: portrait) { .concept-b { --shrink: .5; } }
+@media (max-width: 900px) and (max-height: 620px) and (orientation: portrait) {
+  .concept-b { --lift: -186px; --shrink: .46; }
+  .treatments-panel h2 { margin-bottom: 10px; }
+  .strip + .strip { margin-top: 8px; }
+  .strip svg { width: 42px; height: 40px; margin-bottom: 4px; }
+  .strip span { font-size: 14px; }
+  .strip-actions { margin-top: 8px; }
+}
+/* A phone on its side: everything has to fit in under 500px of height. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { padding-block: 16px; }
+  .hero-center { min-height: 0; }
+  .hero .hero-word { font-size: min(12.3vw, 21svh); translate: 0 -24px; }
+  .floating-tooth { top: 8px; }
+  .tooth-wrap { width: 42svh; max-height: 46svh; }
+  .guide-heading { top: 0; }
+  .guide-heading h2 { font-size: 24px; }
+  .guide-caption button { padding: 5px 16px; }
+  .pin { --leader: 40px; }
+  .pin button { width: auto; white-space: nowrap; padding: 5px 12px; font-size: 13px; }
+  .concept-b .brand { top: 17px; }
+  .concept-b .header-call { top: 22px; }
+  .treatments-panel h2 { font-size: 30px; margin-bottom: 10px; }
+  .strip + .strip { margin-top: 8px; }
+  .strip li { width: max(128px, 15vw); padding: 0 8px; }
+  .strip svg { width: 36px; height: 34px; margin-bottom: 4px; }
+  .strip span { font-size: 13px; }
+  .strip-actions { margin-top: 8px; }
+  .strip-actions button { padding: 6px 16px; font-size: 14px; }
 }
