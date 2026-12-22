@@ -514,3 +514,11 @@ html.awaiting-treatments { overflow-y: auto; }
   .route .leaflet-left, .route .leaflet-right { right: auto; bottom: 0; }
   .route .leaflet-right { right: 0; }
 }
+
+/* Proposal 1: the office photo keeps the page margin and its full frame, so its logo is never cropped. */
+.concept-a .care { align-items: center; min-height: 0; padding: 40px 7% 0; }
+.concept-a .care-photo { min-height: 0; aspect-ratio: 1280 / 858; }
+@media (max-width: 700px) {
+  .concept-a .care { padding: 40px 22px 0; }
+  .concept-a .care-copy { padding: 36px 0 20px; }
+}
