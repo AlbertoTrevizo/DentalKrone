@@ -363,6 +363,31 @@ footer { flex-direction: column; align-items: center; gap: 12px; font-size: 14px
 .care-people { position: relative; display: block; width: calc(75 * var(--u)); height: auto; margin-inline: auto; }
 .care-lamp { position: absolute; top: 0; right: 0; width: calc(37 * var(--u)); height: auto; mask-image: linear-gradient(transparent, #000 16%); }
 .route { position: relative; color: #12486c; background: #f7fcfe; }
+/* Drawings traced from the mural in the office. They fill the gaps and never cover text or faces. */
+.doodle { position: absolute; height: auto; pointer-events: none; }
+.doodle-doctor { position: static; display: block; width: clamp(200px, 20vw, 300px); margin-top: 34px; }
+.doodle-fairy { left: 41%; top: 15%; width: clamp(96px, 10.5vw, 160px); rotate: -6deg; }
+.doodle-mirror { right: 4.5%; top: 16%; width: clamp(52px, 5.4vw, 84px); rotate: 10deg; }
+.doodle-star-a { left: 37%; top: 60%; width: 2.6vw; }
+.doodle-star-b { left: 47%; top: 48%; width: 3.4vw; rotate: 12deg; }
+.doodle-teeth { left: calc(50% + 3 * var(--u)); top: calc(5 * var(--u)); width: calc(9 * var(--u)); }
+.doodle-tools { left: calc(50% - 43 * var(--u)); top: calc(29 * var(--u)); width: calc(11 * var(--u)); rotate: -5deg; }
+.doodle-paste { left: calc(50% + 36.5 * var(--u)); top: calc(18 * var(--u)); width: calc(9.5 * var(--u)); }
+.doodle-brush { left: calc(50% + 36 * var(--u)); top: calc(35 * var(--u)); width: calc(11 * var(--u)); rotate: -8deg; }
+.doodle-star-c { left: calc(50% + 14 * var(--u)); top: calc(14 * var(--u)); width: calc(2.8 * var(--u)); }
+.doodle-star-d { left: calc(50% + 2 * var(--u)); top: calc(22 * var(--u)); width: calc(3.4 * var(--u)); rotate: 10deg; }
+@media (max-width: 1000px) { .doodle-fairy { left: max(43%, 7% + 270px); } }
+@media (max-width: 700px) {
+  .dentist-mural { position: relative; }
+  .doodle-doctor { width: 56vw; margin-top: 30px; }
+  .doodle-fairy { left: auto; right: 0; top: auto; bottom: 6%; width: 27vw; }
+  .doodle-mirror { left: 24px; right: auto; top: auto; bottom: 108vw; width: 14vw; rotate: -8deg; }
+  .doodle-star-a { left: auto; right: 26px; top: auto; bottom: 122vw; width: 6vw; }
+  .doodle-teeth { left: 76vw; top: 23vw; width: 17vw; }
+  .doodle-paste { left: 78vw; top: 45vw; width: 15vw; }
+  .doodle-star-d { left: 45vw; top: 53vw; width: 5vw; }
+  .doodle:is(.doodle-star-b, .doodle-star-c, .doodle-tools, .doodle-brush) { display: none; }
+}
 /* The pixel of overlap hides the hairline that fractional heights leave between the rows. */
 .route { margin-top: -1px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 44px)); }
 .route-photo { position: absolute; inset: 0 0 0 auto; width: 54%; clip-path: polygon(0 0, 100% 0, 100% 100%, 14.8% 100%); }
