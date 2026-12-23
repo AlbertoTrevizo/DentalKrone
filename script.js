@@ -24,7 +24,8 @@ for (const word of words) {
 }
 
 // The title docks beside the logo, each letter landing on its small twin.
-const wordmark = hero.querySelector('.wordmark');
+const header = document.querySelector('.header');
+const wordmark = header.querySelector('.wordmark');
 wordmark.replaceChildren(...Array.from(wordmark.textContent, character => {
   const letter = document.createElement('span');
   letter.textContent = character;
@@ -117,6 +118,8 @@ function renderScene() {
   hero.style.setProperty('--hop', turn);
   hero.style.setProperty('--guide', guide);
   hero.classList.toggle('docked', burst === 1);
+  header.classList.toggle('docked', burst === 1);
+  header.classList.toggle('compact', burst > 0);
   hero.classList.toggle('guide-visible', guide > 0);
   treatmentsPanel.inert = guide === 0;
   window.toothSceneState = { turn, mesh: 1 - phase(enamelStart, enamelEnd), reduced: reducedMotion.matches };
