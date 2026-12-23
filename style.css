@@ -257,13 +257,12 @@ html.awaiting-treatments { overflow-y: auto; }
 .map-link:hover { background: #e3f2f9; }
 .map-link svg { height: 32px; }
 
-.concept-b .header-call { position: fixed; top: 36px; right: 5%; }
-.header-call svg { display: none; }
+.concept-b .header-call { position: fixed; top: 36px; right: 5%; display: flex; align-items: center; gap: 9px; }
+.header-call svg { width: 21px; height: 21px; margin-block: -2px; }
 @media (max-width: 700px) {
   .cta { padding: 12px 18px; }
   /* On phones the button floats within reach of the thumb. */
-  .concept-b .header-call { top: auto; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 9px; padding: 14px 20px; box-shadow: 0 5px 18px rgb(6 46 74 / 32%); }
-  .header-call svg { display: block; width: 21px; height: 21px; }
+  .concept-b .header-call { top: auto; right: 16px; bottom: 16px; padding: 14px 20px; box-shadow: 0 5px 18px rgb(6 46 74 / 32%); }
 }
 @media (max-width: 370px) {
   .wordmark { font-size: 15px; }
@@ -375,9 +374,10 @@ html.awaiting-treatments { overflow-y: auto; }
 :is(.concept-b .care-copy, .route-copy) h2 { font: 700 clamp(38px, 4.8vw, 76px)/1.04 Manrope, sans-serif; letter-spacing: -.05em; margin: 0; }
 /* The map runs under the photo, whose slanted edge trims it. */
 .route-info { display: flex; flex-direction: column; width: 54%; min-height: clamp(600px, 88svh, 860px); }
-.route-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 22px; padding: 64px 18% 40px 7vw; }
+.route-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 16px; padding: 64px 18% 40px 7vw; }
 .route-copy h2 { width: 100%; }
-.route-copy address { margin: 0; }
+.route-copy address { flex: 1; margin: 0; } /* always beside the icon, never below it */
+@media (max-width: 900px) { .route-copy address { font-size: 16px; } }
 .route .map { flex: 1; min-height: 320px; }
 /* Keep the map controls and credits clear of the cuts. */
 .route .leaflet-left { bottom: 44px; }
