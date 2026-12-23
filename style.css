@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--ink:#123b59;--blue:#0969a7;--pale:#e8f4f8;--hero:#103f65;--hero-text:#fff;--serif:Georgia,serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#f9fcfd}a{color:inherit;text-decoration:none}button{font:inherit}.header{height:87px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#f9fcfd}.header nav{display:flex;gap:38px;font-size:13px;font-weight:600}.hero{background:radial-gradient(ellipse at 50% 53%,#267eb4 0%,#14527e 43%,#0b365b 100%);color:white;padding:28px 5% 40px;overflow:hidden}.hero-top,.hero-caption{display:flex;justify-content:space-between;letter-spacing:.17em;font-size:10px;font-weight:700;opacity:.75}.hero-center{height:480px;position:relative;display:flex;justify-content:center;align-items:center}.hero-word{position:absolute;top:12%;white-space:nowrap;font-family:Manrope,sans-serif;font-size:clamp(65px,12.3vw,190px);letter-spacing:-.075em;font-weight:800;color:rgba(255,255,255,.88);line-height:1}.tooth-wrap{position:relative;width:390px;height:440px;max-width:60vw;z-index:1}.tooth{position:absolute;width:100%;height:100%;object-fit:contain;}.tooth-b{display:none}.scan-line{position:absolute;left:8%;width:84%;height:2px;background:#bffaff;box-shadow:0 0 12px 4px #65e5ff;opacity:.85}.hero-caption{position:absolute;bottom:24px;width:100%;align-items:end}.hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:35px;border-top:1px solid #ffffff47;padding-top:29px}.eyebrow{font-size:10px;letter-spacing:.17em;font-weight:700}.hero h1,.section h2,.care h2,.closing h2{font-family:Manrope,sans-serif;font-weight:600;letter-spacing:-.055em;line-height:1.05;margin:14px 0 0}.hero h1{font-size:clamp(35px,4vw,59px)}em{font-family:var(--serif);font-weight:400}.hero-intro{max-width:280px;font-size:14px;line-height:1.6}.text-link{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:7px;font-size:12px;font-weight:700}.text-link span{margin-left:15px}.scroll-hint{font-size:9px;letter-spacing:.12em;white-space:nowrap}.scroll-hint span{font-size:19px;margin-left:10px}.section{padding:110px 7%}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px}.section-heading h2,.care h2,.closing h2{font-size:clamp(38px,4.4vw,65px)}.blue{color:#137bb4}.section-heading>p{max-width:280px;color:#6d8492;line-height:1.65;font-size:15px}.services{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-top:1px solid #c8dee8;border-bottom:1px solid #c8dee8}.services article{padding:32px 25px 32px 0}.services article+article{border-left:1px solid #c8dee8;padding-left:28px}.service-icon{display:block;color:#1686bb;font-size:38px;height:58px}.services h3{font-size:17px;margin:18px 0 10px}.services p{color:#708794;font-size:14px;line-height:1.55;margin:0}.care{display:grid;grid-template-columns:1.05fr 1fr;background:#cde5ee;min-height:540px}.care-photo{background:url('images/DentalKronePortada.jpeg') center center/cover}.care-copy{padding:90px 11%;display:flex;flex-direction:column;justify-content:center}.care-copy>p{line-height:1.8;color:#527385;max-width:400px;margin:28px 0 40px}.doctor{display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.1em;font-weight:700}.doctor-line{height:1px;width:45px;background:#2479a7}.doctor small{display:block;letter-spacing:0;font-size:13px;font-weight:400;margin-top:7px}.closing{text-align:center;background:#0d4064;color:#fff;padding:100px 20px}.closing p{font-size:15px;opacity:.75;margin:25px auto 30px}.closing a{display:inline-block;background:white;color:#0b679c;padding:14px 25px;border-radius:25px;font-size:13px;font-weight:700}footer{display:flex;justify-content:space-between;gap:20px;padding:30px 7%;font-size:12px;color:#728d9b}footer strong{color:#0a659c;letter-spacing:.1em}.concept-b .hero{background:radial-gradient(ellipse at 50% 48%,#d6eef8,#b8dfef 62%,#a9d5e8);color:#12486c}.concept-b .hero-word{color:#15557e}.concept-b .tooth-b{display:block}.concept-b .hero-bottom{border-color:#1b668c55}.concept-b .scan-line{background:#fff;box-shadow:0 0 13px 3px #4ad7ff}.concept-b .care{background:#e8f4f7}.concept-b .closing{background:#d0eaf4;color:#164a69}.concept-b .closing a{background:#0b699f;color:white}@media(max-width:700px){.header{height:72px;padding:0 20px}.header nav{display:none}.hero{padding:24px 20px 34px}.hero-top{font-size:8px}.hero-top span:last-child{display:none}.hero-center{height:380px}.hero-word{font-size:16vw;top:16%}.tooth-wrap{width:300px;height:350px;max-width:85vw}.hero-caption{font-size:8px;bottom:10px}.hero-bottom{display:block}.hero-intro{margin-top:23px}.scroll-hint{display:none}.section{padding:75px 22px}.section-heading{display:block}.section-heading>p{margin-top:20px}.services{grid-template-columns:1fr 1fr;margin-top:35px}.services article,.services article+article{padding:24px 12px;border-left:0}.services article:nth-child(even){border-left:1px solid #c8dee8;padding-left:22px}.services article:nth-child(n+3){border-top:1px solid #c8dee8}.care{grid-template-columns:1fr}.care-photo{min-height:320px}.care-copy{padding:65px 25px}.closing{padding:75px 20px}footer{flex-direction:column;gap:9px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--ink:#123b59;--blue:#0969a7;--pale:#e8f4f8;--hero:#103f65;--hero-text:#fff;--serif:Georgia,serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#f9fcfd}a{color:inherit;text-decoration:none}button{font:inherit}.header{height:87px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#f9fcfd}.header nav{display:flex;gap:38px;font-size:13px;font-weight:600}.hero{background:radial-gradient(ellipse at 50% 53%,#267eb4 0%,#14527e 43%,#0b365b 100%);color:white;padding:28px 5% 40px;overflow:hidden}.hero-top,.hero-caption{display:flex;justify-content:space-between;letter-spacing:.17em;font-size:10px;font-weight:700;opacity:.75}.hero-center{height:480px;position:relative;display:flex;justify-content:center;align-items:center}.hero-word{position:absolute;top:12%;white-space:nowrap;font-family:Manrope,sans-serif;font-size:clamp(65px,12.3vw,190px);letter-spacing:-.075em;font-weight:800;color:rgba(255,255,255,.88);line-height:1}.tooth-wrap{position:relative;width:390px;height:440px;max-width:60vw;z-index:1}.tooth{position:absolute;width:100%;height:100%;object-fit:contain;}.tooth-b{display:none}.scan-line{position:absolute;left:8%;width:84%;height:2px;background:#bffaff;box-shadow:0 0 12px 4px #65e5ff;opacity:.85}.hero-caption{position:absolute;bottom:24px;width:100%;align-items:end}.hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:35px;border-top:1px solid #ffffff47;padding-top:29px}.eyebrow{font-size:10px;letter-spacing:.17em;font-weight:700}.hero h1,.section h2,.closing h2{font-family:Manrope,sans-serif;font-weight:600;letter-spacing:-.055em;line-height:1.05;margin:14px 0 0}.hero h1{font-size:clamp(35px,4vw,59px)}em{font-family:var(--serif);font-weight:400}.hero-intro{max-width:280px;font-size:14px;line-height:1.6}.text-link{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:7px;font-size:12px;font-weight:700}.text-link span{margin-left:15px}.scroll-hint{font-size:9px;letter-spacing:.12em;white-space:nowrap}.scroll-hint span{font-size:19px;margin-left:10px}.section{padding:110px 7%}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px}.section-heading h2,.closing h2{font-size:clamp(38px,4.4vw,65px)}.blue{color:#137bb4}.section-heading>p{max-width:280px;color:#6d8492;line-height:1.65;font-size:15px}.services{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-top:1px solid #c8dee8;border-bottom:1px solid #c8dee8}.services article{padding:32px 25px 32px 0}.services article+article{border-left:1px solid #c8dee8;padding-left:28px}.service-icon{display:block;color:#1686bb;font-size:38px;height:58px}.services h3{font-size:17px;margin:18px 0 10px}.services p{color:#708794;font-size:14px;line-height:1.55;margin:0}.doctor{display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.1em;font-weight:700}.doctor-line{height:1px;width:45px;background:#2479a7}.doctor small{display:block;letter-spacing:0;font-size:13px;font-weight:400;margin-top:7px}.closing{text-align:center;background:#0d4064;color:#fff;padding:100px 20px}.closing p{font-size:15px;opacity:.75;margin:25px auto 30px}.closing a{display:inline-block;background:white;color:#0b679c;padding:14px 25px;border-radius:25px;font-size:13px;font-weight:700}footer{display:flex;justify-content:space-between;gap:20px;padding:30px 7%;font-size:12px;color:#728d9b}footer strong{color:#0a659c;letter-spacing:.1em}.concept-b .hero{background:radial-gradient(ellipse at 50% 48%,#d6eef8,#b8dfef 62%,#a9d5e8);color:#12486c}.concept-b .hero-word{color:#15557e}.concept-b .tooth-b{display:block}.concept-b .hero-bottom{border-color:#1b668c55}.concept-b .scan-line{background:#fff;box-shadow:0 0 13px 3px #4ad7ff}.concept-b .closing{background:#d0eaf4;color:#164a69}.concept-b .closing a{background:#0b699f;color:white}@media(max-width:700px){.header{height:72px;padding:0 20px}.header nav{display:none}.hero{padding:24px 20px 34px}.hero-top{font-size:8px}.hero-top span:last-child{display:none}.hero-center{height:380px}.hero-word{font-size:16vw;top:16%}.tooth-wrap{width:300px;height:350px;max-width:85vw}.hero-caption{font-size:8px;bottom:10px}.hero-bottom{display:block}.hero-intro{margin-top:23px}.scroll-hint{display:none}.section{padding:75px 22px}.section-heading{display:block}.section-heading>p{margin-top:20px}.services{grid-template-columns:1fr 1fr;margin-top:35px}.services article,.services article+article{padding:24px 12px;border-left:0}.services article:nth-child(even){border-left:1px solid #c8dee8;padding-left:22px}.services article:nth-child(n+3){border-top:1px solid #c8dee8}.closing{padding:75px 20px}footer{flex-direction:column;gap:9px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Clean presentation and complete treatment list. */
-.hero-center{height:min(680px,75vh);min-height:440px}.hero-word{margin:0;translate:0 -30px}.services{grid-template-columns:repeat(3,1fr)}.services ul{margin:20px 0 0;padding-left:18px;color:#527385;font-size:15px;line-height:1.7}.services li+li{margin-top:8px}.services ul ul{margin:8px 0 0}.more-services{font-size:16px;font-weight:700;margin:24px 0 0}.care-copy .doctor{margin-top:32px}@media(max-width:700px){.hero-center{height:65vh;min-height:380px}.services{grid-template-columns:1fr}.services article,.services article+article{border-left:0;border-top:1px solid #c8dee8;padding:22px 0}.services article:first-child{border-top:0}}
+.hero-center{height:min(680px,75vh);min-height:440px}.hero-word{margin:0;translate:0 -30px}.services{grid-template-columns:repeat(3,1fr)}.services ul{margin:20px 0 0;padding-left:18px;color:#527385;font-size:15px;line-height:1.7}.services li+li{margin-top:8px}.services ul ul{margin:8px 0 0}.more-services{font-size:16px;font-weight:700;margin:24px 0 0}@media(max-width:700px){.hero-center{height:65vh;min-height:380px}.services{grid-template-columns:1fr}.services article,.services article+article{border-left:0;border-top:1px solid #c8dee8;padding:22px 0}.services article:first-child{border-top:0}}
 .hero .hero-word{font-size:clamp(65px,12.3vw,190px);line-height:1;letter-spacing:-.075em;font-weight:800}@media(max-width:700px){.hero .hero-word{font-size:16vw}}
 .hero .header{height:59px;padding:0;background:transparent}
 .hero{display:flex;flex-direction:column}.hero-center{height:auto;flex:1}.tooth-wrap{width:480px;height:540px;max-width:85vw;max-height:65vh}@media(max-width:700px){.tooth-wrap{width:360px;height:420px}}
@@ -69,7 +69,7 @@ body::before {
   z-index: -1;
   background: var(--page-wash);
 }
-body .scan-stage .hero, body .care {
+body .scan-stage .hero {
   color: inherit;
   background: transparent;
 }
@@ -253,7 +253,7 @@ html.awaiting-treatments { overflow-y: auto; }
 .map-pin::before { content: ""; position: absolute; inset: 0; background: #0b699f; clip-path: polygon(8% 0, 92% 5%, 100% 68%, 64% 79%, 50% 100%, 38% 80%, 0 72%); }
 .map-pin svg { position: absolute; left: 14px; top: 9px; width: 30px; height: 37px; }
 .route-copy :is(address, p) { font-size: 17px; font-style: normal; line-height: 1.55; margin: 0 0 10px; color: inherit; }
-.map-link { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 3px 12px rgb(6 46 74 / 22%); }
+.map-link { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 2px 14px rgb(6 46 74 / 11%); }
 .map-link:hover { background: #e3f2f9; }
 .map-link svg { height: 32px; }
 
@@ -282,8 +282,8 @@ html.awaiting-treatments { overflow-y: auto; }
 .licenses { display: flex; flex-wrap: wrap; gap: 18px 40px; margin: 0; }
 .licenses dt { font-size: 15px; }
 .licenses dd { margin: 4px 0 0; font-size: 19px; font-weight: 700; }
-/* The cutout is cropped at the waist, so it always stands on the bottom edge of the section. */
-.dentist-photo { align-self: end; }
+/* The cutout is cropped at the waist, so it fades into the background shared with the next section. */
+.dentist-photo { align-self: end; mask-image: linear-gradient(#000 78%, transparent); }
 .dentist-photo img { display: block; width: 100%; max-width: 580px; height: auto; margin-inline: auto; }
 .concept-b .dentist { color: #12486c; }
 @media (max-width: 700px) {
@@ -350,28 +350,18 @@ html.awaiting-treatments { overflow-y: auto; }
   .strip [aria-hidden="true"]:is(ul) { display: none; }
 }
 
-/* Two rows with photo and copy level with each other. Only the seam between them leans,
-   54% to 46% and back, so it runs on from row to row like the strokes of the K. */
-.concept-b .care, .route { position: relative; color: #12486c; background: #f7fcfe; }
-.concept-b .care {
-  --slant: 44px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  min-height: clamp(480px, 76svh, 760px);
-  /* One gentle slant opens the block, in front of the dentist's waist, and its parallel closes it. */
-  margin-top: calc(var(--slant) * -1);
-  clip-path: polygon(0 0, 100% var(--slant), 100% 100%, 0 100%);
-}
+/* The dentist at work, cut out and centred over the page background, standing on the section below.
+   --u is one percent of the scene: the screen width, held back on very wide, short windows. */
+.care { --u: min(1vw, 1.7svh); position: relative; overflow: clip; padding-top: calc(17.5 * var(--u)); }
+.care h2 { position: absolute; top: calc(7.4 * var(--u)); left: calc(50% - 43 * var(--u)); margin: 0; font: 800 calc(8.3 * var(--u))/.98 Manrope, sans-serif; letter-spacing: -.055em; color: #0b699f; }
+.care-people { position: relative; display: block; width: calc(75 * var(--u)); height: auto; margin-inline: auto; }
+.care-lamp { position: absolute; top: 0; right: 0; width: calc(37 * var(--u)); height: auto; mask-image: linear-gradient(transparent, #000 16%); }
+.route { position: relative; color: #12486c; background: #f7fcfe; }
 /* The pixel of overlap hides the hairline that fractional heights leave between the rows. */
 .route { margin-top: -1px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 44px)); }
-.concept-b .care-photo, .route-photo { position: absolute; inset: 0 auto 0 0; width: 54%; min-height: 0; clip-path: polygon(0 0, 100% 0, 85.2% 100%, 0 100%); }
-/* Cropped copy: no window size can show a slice of the logo printed on the original. */
-.concept-b .care-photo { background-image: url('images/consulta-sin-logo.webp'); background-position: 36% 50%; }
-.route-photo { inset: 0 0 0 auto; clip-path: polygon(0 0, 100% 0, 100% 100%, 14.8% 100%); }
+.route-photo { position: absolute; inset: 0 0 0 auto; width: 54%; clip-path: polygon(0 0, 100% 0, 100% 100%, 14.8% 100%); }
 .route-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
-.concept-b .care-copy { grid-column: 2; padding: 60px 14% 60px 18%; }
-:is(.concept-b .care-copy, .route-copy) h2 { font: 700 clamp(38px, 4.8vw, 76px)/1.04 Manrope, sans-serif; letter-spacing: -.05em; margin: 0; }
+.route-copy h2 { font: 700 clamp(38px, 4.8vw, 76px)/1.04 Manrope, sans-serif; letter-spacing: -.05em; margin: 0; }
 /* The map runs under the photo, whose slanted edge trims it. */
 .route-info { display: flex; flex-direction: column; width: 54%; min-height: clamp(600px, 88svh, 860px); }
 .route-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 16px; padding: 64px 18% 40px 7vw; }
@@ -383,14 +373,15 @@ html.awaiting-treatments { overflow-y: auto; }
 .route .leaflet-left { bottom: 44px; }
 .route .leaflet-right { right: 3%; bottom: 26px; }
 @media (max-width: 700px) {
-  .concept-b .care { --slant: 20px; display: block; min-height: 0; }
-  .concept-b .care-photo, .route-photo { position: relative; inset: auto; width: auto; height: 84vw; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), 0 100%); }
-  .concept-b .care-copy { padding: 34px 22px 40px; }
+  .care { --u: 1vw; padding-top: 49vw; }
+  .care h2 { top: 20vw; left: 22px; font-size: 15vw; }
+  .care-lamp { width: 48vw; }
+  .care-people { width: 103vw; margin-inline: -2vw; max-width: none; }
   .route { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 20px)); }
   .route-info { width: auto; min-height: 0; }
   .route-copy { padding: 30px 22px 32px; }
   .route .map { flex: none; height: 84vw; }
-  .route-photo { clip-path: none; }
+  .route-photo { position: relative; inset: auto; width: auto; height: 84vw; clip-path: none; }
   .route .leaflet-left, .route .leaflet-right { right: auto; bottom: 0; }
   .route .leaflet-right { right: 0; }
 }
@@ -403,7 +394,6 @@ html.awaiting-treatments { overflow-y: auto; }
   footer { padding: 30px 22px 88px; } /* clears the floating button */
 }
 @media (max-width: 900px) and (orientation: portrait) {
-  .concept-b .care { min-height: 62vw; }
   .route-info { min-height: 84vw; }
 }
 /* Phones: the list button stays above the floating one. */
@@ -429,6 +419,9 @@ html.awaiting-treatments { overflow-y: auto; }
   .floating-tooth { top: 8px; }
   .tooth-wrap { width: 42svh; max-height: 46svh; }
   .concept-b .brand { top: 17px; }
+  /* Drops the title clear of the fixed logo. */
+  .care { padding-top: calc(17.5 * var(--u) + 40px); }
+  .care h2 { top: calc(7.4 * var(--u) + 40px); }
   .concept-b .header-call { top: 22px; }
   .treatments-panel h2 { font-size: 30px; margin-bottom: 10px; }
   .strip + .strip { margin-top: 8px; }
