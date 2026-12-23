@@ -227,6 +227,12 @@ html.awaiting-treatments { overflow-y: auto; }
 }
 
 .concept-b footer { color: #2b5f7f; }
+footer { flex-direction: column; align-items: center; gap: 12px; font-size: 14px; }
+.social { display: flex; gap: 12px; }
+.social a { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; color: #0b699f; }
+.social a:hover { background: #f7fcfe; }
+.social a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.social svg { width: 34px; height: 34px; }
 @media (max-width: 700px) {
   .concept-b .brand { left: 20px; gap: 9px; }
   .concept-b .brand::before { left: -20px; }
