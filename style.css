@@ -368,13 +368,13 @@ footer { flex-direction: column; align-items: center; gap: 12px; font-size: 14px
   .strip [aria-hidden="true"]:is(ul) { display: none; }
 }
 
-/* The dentist at work, cut out and centred over the page background, standing on the section below.
+/* The dentist at work, cut out and centred over the page background, fading into the section below.
    --u is one percent of the scene: the screen width, held back on very wide, short windows. */
 .care { --u: min(1vw, 1.7svh); position: relative; overflow: clip; padding-top: calc(17.5 * var(--u)); }
 .care h2 { position: absolute; top: calc(7.4 * var(--u)); left: calc(50% - 43 * var(--u)); margin: 0; font: 800 calc(8.3 * var(--u))/.98 Manrope, sans-serif; letter-spacing: -.055em; color: #0b699f; }
-.care-people { position: relative; display: block; width: calc(75 * var(--u)); height: auto; margin-inline: auto; }
+.care-people { position: relative; display: block; width: calc(75 * var(--u)); height: auto; margin-inline: auto; mask-image: linear-gradient(#000 84%, transparent); }
 .care-lamp { position: absolute; top: 0; right: 0; width: calc(37 * var(--u)); height: auto; mask-image: linear-gradient(transparent, #000 16%); }
-.route { position: relative; color: #12486c; background: #f7fcfe; }
+.route { position: relative; color: #12486c; }
 /* Drawings traced from the mural in the office. They fill the gaps and never cover text or faces. */
 .doodle { position: absolute; height: auto; pointer-events: none; }
 .doodle-doctor { position: static; display: block; width: clamp(200px, 20vw, 300px); margin-top: 34px; }
