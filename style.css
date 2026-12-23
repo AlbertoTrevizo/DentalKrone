@@ -193,18 +193,27 @@ html.awaiting-treatments { overflow-y: auto; }
   gap: 12px;
   color: #15557e;
 }
+.concept-b .header { position: relative; z-index: 4; } /* over the tooth and the treatments as they leave */
+/* Once the hero starts to leave, whatever scrolls behind the logo blurs into the page colour.
+   Two crossed masks feather all four sides, so the patch has no visible outline. */
 .concept-b .brand::before {
   content: "";
   position: absolute;
-  inset: -30px -62px -18px -5vw;
+  inset: -26px -40px;
   z-index: -1;
-  background: #f4fbfe;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 34px) 62%, calc(100% - 74px) 100%, 0 84%);
+  --feather-x: linear-gradient(90deg, transparent, #000 38px, #000 calc(100% - 38px), transparent);
+  --feather-y: linear-gradient(transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  background: rgb(190 225 240 / 62%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: var(--feather-x), var(--feather-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--feather-x), var(--feather-y);
+  mask-composite: intersect;
   opacity: 0;
-  translate: 0 -12px;
-  transition: opacity .25s ease-out, translate .25s ease-out;
+  transition: opacity .25s ease-out;
 }
-.past-hero .concept-b .brand::before { opacity: 1; translate: 0 0; }
+.past-hero .concept-b .brand::before { opacity: 1; }
 .wordmark {
   font: 800 clamp(19px, 1.7vw, 25px)/1 Manrope, sans-serif;
   letter-spacing: -.02em;
@@ -223,7 +232,6 @@ html.awaiting-treatments { overflow-y: auto; }
 .concept-b .docked .letter { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .concept-b .letter { transform: none; opacity: calc(1 - var(--out)); }
-  .concept-b .brand::before { transition: none; }
 }
 
 .concept-b footer { color: #2b5f7f; }
@@ -235,7 +243,6 @@ footer { flex-direction: column; align-items: center; gap: 12px; font-size: 14px
 .social svg { width: 34px; height: 34px; }
 @media (max-width: 700px) {
   .concept-b .brand { left: 20px; gap: 9px; }
-  .concept-b .brand::before { left: -20px; }
 }
 
 /* Contact details. */
@@ -255,6 +262,11 @@ footer { flex-direction: column; align-items: center; gap: 12px; font-size: 14px
 .map { width: 100%; background: #dcebf2; isolation: isolate; font-family: inherit; }
 .map .leaflet-tile-pane { filter: grayscale(.8) sepia(.2) hue-rotate(168deg) saturate(1.25) brightness(1.03); }
 .map .leaflet-bar a { color: #0b527a; }
+.map .leaflet-control-attribution { padding: 0; background: none; }
+.map-credit { display: flex; flex-direction: row-reverse; align-items: center; padding: 4px; color: #2b5f7f; font-size: 12px; }
+.map-credit summary { display: grid; place-items: center; width: 24px; height: 24px; margin-left: 6px; border-radius: 50%; background: rgb(255 255 255 / 75%); font: 700 13px/1 Georgia, serif; list-style: none; cursor: pointer; }
+.map-credit summary::-webkit-details-marker { display: none; }
+.map-credit[open] { border-radius: 16px; padding-left: 10px; background: rgb(255 255 255 / 85%); }
 .map-pin { filter: drop-shadow(0 4px 5px rgb(6 46 74 / 35%)); }
 .map-pin::before { content: ""; position: absolute; inset: 0; background: #0b699f; clip-path: polygon(8% 0, 92% 5%, 100% 68%, 64% 79%, 50% 100%, 38% 80%, 0 72%); }
 .map-pin svg { position: absolute; left: 14px; top: 9px; width: 30px; height: 37px; }

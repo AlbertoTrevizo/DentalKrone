@@ -138,16 +138,31 @@ function tick(now) {
 function updateScan() {
   const offset = -stage.getBoundingClientRect().top;
   const distance = scanDistance();
-  root.classList.toggle('past-hero', hero.getBoundingClientRect().bottom < 110);
+  root.classList.toggle('past-hero', hero.getBoundingClientRect().top < -20);
   // Rearm only on returning to the scan, never while reading the sections below.
   if (offset < distance - 1 && (!location.hash || location.hash === '#inicio')) scrollGatePassed = false;
   setScrollGate(!scrollGatePassed);
-  const scan = introComplete ? Math.max(0, Math.min(1, offset / distance)) : 0;
+  // A reload below the treatments starts from the finished scene, so the name beside the logo is there at once.
+  const introSkipped = !introComplete && scrollGatePassed && offset > distance;
+  if (introSkipped) playhead = guideEnd;
+  const scan = introComplete || introSkipped ? Math.max(0, Math.min(1, offset / distance)) : 0;
   target = scan === 1 ? guideEnd : scan * scanEnd;
   if (!frame) {
     lastFrame = performance.now();
     frame = requestAnimationFrame(tick);
   }
+}
+
+// On a reload the browser may restore the position after the scroll cap is set, which would pull the page
+// back up to the treatments. Restore it here first.
+window.addEventListener('pagehide', () => {
+  try { sessionStorage.setItem('scroll', window.scrollY); } catch { /* storage blocked: the browser restores it */ }
+});
+if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate') {
+  try {
+    const saved = Number(sessionStorage.getItem('scroll'));
+    if (saved > scanDistance()) window.scrollTo({ top: saved, behavior: 'instant' });
+  } catch { /* storage blocked */ }
 }
 
 // Honor direct section links and a position restored by browser history.
@@ -167,7 +182,7 @@ if (window.L) {
   L.control.zoom({ position: 'bottomleft', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    attribution: '<details class="map-credit" open><summary aria-label="Créditos del mapa">i</summary>&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></details>',
   }).addTo(map);
   L.marker(place, {
     title: 'Dental Krone',
@@ -180,4 +195,11 @@ if (window.L) {
     }),
   }).addTo(map);
   new ResizeObserver(() => map.invalidateSize()).observe(mapElement);
+  // The map licence requires this credit: show it for five seconds, then fold it into the "i".
+  map.attributionControl.setPrefix(false);
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    setTimeout(() => { mapElement.querySelector('.map-credit').open = false; }, 5000);
+  }, { threshold: .5 }).observe(mapElement);
 }
