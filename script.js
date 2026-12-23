@@ -23,18 +23,16 @@ for (const word of words) {
   word.replaceChildren(...letters);
 }
 
-// Proposal 2: the title docks beside the logo, each letter landing on its small twin.
+// The title docks beside the logo, each letter landing on its small twin.
 const wordmark = hero.querySelector('.wordmark');
-if (wordmark) {
-  wordmark.replaceChildren(...Array.from(wordmark.textContent, character => {
-    const letter = document.createElement('span');
-    letter.textContent = character;
-    return letter;
-  }));
-}
+wordmark.replaceChildren(...Array.from(wordmark.textContent, character => {
+  const letter = document.createElement('span');
+  letter.textContent = character;
+  return letter;
+}));
 
 function measureDock() {
-  if (!wordmark || !introComplete) return;
+  if (!introComplete) return;
   const burst = hero.style.getPropertyValue('--burst');
   hero.style.setProperty('--burst', 0);
   const letters = hero.querySelectorAll('.letter');
@@ -54,20 +52,13 @@ function measureDock() {
   hero.style.setProperty('--burst', burst);
 }
 
-const guideParts = hero.querySelectorAll('.tooth-guide, .guide-heading, .guide-caption, .treatments-panel');
-const treatmentButtons = hero.querySelectorAll('[data-treatment]');
+const treatmentsPanel = hero.querySelector('.treatments-panel');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-for (const button of treatmentButtons) {
-  button.addEventListener('click', () => {
-    hero.dataset.selected = button.dataset.treatment;
-    treatmentButtons.forEach(item => item.setAttribute('aria-pressed', item === button));
-  });
-}
 document.getElementById('more-treatments').addEventListener('click', () => {
   document.getElementById('all-treatments').showModal();
 });
 
-// Proposal 2: a second copy of each list lets its strip loop without a seam.
+// A second copy of each list lets its strip loop without a seam.
 for (const track of hero.querySelectorAll('.strip-track')) {
   const copy = track.firstElementChild.cloneNode(true);
   copy.setAttribute('aria-hidden', 'true');
@@ -80,7 +71,7 @@ async function startIntro() {
   const layers = hero.querySelectorAll('.tooth');
   await Promise.allSettled(Array.from(layers, layer => layer.decode()));
   // Start with the 3D tooth when it arrives in time; never hold the page for it.
-  await Promise.race([window.toothSettled, new Promise(resolve => setTimeout(resolve, window.toothSettled ? 4000 : 0))]);
+  await Promise.race([window.toothSettled, new Promise(resolve => setTimeout(resolve, 4000))]);
   root.dataset.intro = 'ready';
   const animations = hero.querySelector('.tooth-wrap').getAnimations();
   await Promise.allSettled(animations.map(animation => animation.finished));
@@ -93,12 +84,10 @@ async function startIntro() {
 // One playhead owns all visual states. Changing direction only changes its target.
 const scanEnd = 620;
 const turnStart = scanEnd;
-const burstEnd = turnStart + (wordmark ? 720 : 330);
+const burstEnd = turnStart + 720;
 const turnEnd = turnStart + 1000;
-// Proposal 1 hops instead of turning, and the mesh becomes enamel at the top of the hop.
-const hops = document.body.classList.contains('concept-a');
-const enamelStart = hops ? turnStart + 360 : turnEnd;
-const enamelEnd = hops ? turnStart + 620 : turnEnd + 180;
+const enamelStart = turnEnd;
+const enamelEnd = turnEnd + 180;
 const guideEnd = turnEnd + 680;
 // Round up so the native scroll limit can always reach the scan trigger.
 const scanDistance = () => Math.ceil(hero.offsetHeight * .95);
@@ -129,7 +118,7 @@ function renderScene() {
   hero.style.setProperty('--guide', guide);
   hero.classList.toggle('docked', burst === 1);
   hero.classList.toggle('guide-visible', guide > 0);
-  guideParts.forEach(part => { part.inert = guide === 0; });
+  treatmentsPanel.inert = guide === 0;
   window.toothSceneState = { turn, mesh: 1 - phase(enamelStart, enamelEnd), reduced: reducedMotion.matches };
   window.dispatchEvent(new Event('toothscenechange'));
 }

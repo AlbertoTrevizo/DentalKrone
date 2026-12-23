@@ -1,9 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--ink:#123b59;--blue:#0969a7;--pale:#e8f4f8;--hero:#103f65;--hero-text:#fff;--serif:Georgia,serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#f9fcfd}a{color:inherit;text-decoration:none}button{font:inherit}.header{height:87px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#f9fcfd}.header nav{display:flex;gap:38px;font-size:13px;font-weight:600}.header-cta{background:#0c659c;color:white;padding:13px 25px;border-radius:30px;font-size:13px;font-weight:700}.hero{background:radial-gradient(ellipse at 50% 53%,#267eb4 0%,#14527e 43%,#0b365b 100%);color:white;padding:28px 5% 40px;overflow:hidden}.hero-top,.hero-caption{display:flex;justify-content:space-between;letter-spacing:.17em;font-size:10px;font-weight:700;opacity:.75}.hero-center{height:480px;position:relative;display:flex;justify-content:center;align-items:center}.hero-word{position:absolute;top:12%;white-space:nowrap;font-family:Manrope,sans-serif;font-size:clamp(65px,12.3vw,190px);letter-spacing:-.075em;font-weight:800;color:rgba(255,255,255,.88);line-height:1}.tooth-wrap{position:relative;width:390px;height:440px;max-width:60vw;z-index:1}.tooth{position:absolute;width:100%;height:100%;object-fit:contain;}.tooth-b{display:none}.scan-line{position:absolute;left:8%;width:84%;height:2px;background:#bffaff;box-shadow:0 0 12px 4px #65e5ff;opacity:.85}.hero-caption{position:absolute;bottom:24px;width:100%;align-items:end}.hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:35px;border-top:1px solid #ffffff47;padding-top:29px}.eyebrow{font-size:10px;letter-spacing:.17em;font-weight:700}.hero h1,.section h2,.care h2,.closing h2{font-family:Manrope,sans-serif;font-weight:600;letter-spacing:-.055em;line-height:1.05;margin:14px 0 0}.hero h1{font-size:clamp(35px,4vw,59px)}em{font-family:var(--serif);font-weight:400}.hero-intro{max-width:280px;font-size:14px;line-height:1.6}.text-link{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:7px;font-size:12px;font-weight:700}.text-link span{margin-left:15px}.scroll-hint{font-size:9px;letter-spacing:.12em;white-space:nowrap}.scroll-hint span{font-size:19px;margin-left:10px}.section{padding:110px 7%}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px}.section-heading h2,.care h2,.closing h2{font-size:clamp(38px,4.4vw,65px)}.blue{color:#137bb4}.section-heading>p{max-width:280px;color:#6d8492;line-height:1.65;font-size:15px}.services{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-top:1px solid #c8dee8;border-bottom:1px solid #c8dee8}.services article{padding:32px 25px 32px 0}.services article+article{border-left:1px solid #c8dee8;padding-left:28px}.service-icon{display:block;color:#1686bb;font-size:38px;height:58px}.services h3{font-size:17px;margin:18px 0 10px}.services p{color:#708794;font-size:14px;line-height:1.55;margin:0}.care{display:grid;grid-template-columns:1.05fr 1fr;background:#cde5ee;min-height:540px}.care-photo{background:url('images/DentalKronePortada.jpeg') center center/cover}.care-copy{padding:90px 11%;display:flex;flex-direction:column;justify-content:center}.care-copy>p{line-height:1.8;color:#527385;max-width:400px;margin:28px 0 40px}.doctor{display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.1em;font-weight:700}.doctor-line{height:1px;width:45px;background:#2479a7}.doctor small{display:block;letter-spacing:0;font-size:13px;font-weight:400;margin-top:7px}.location-grid{display:grid;grid-template-columns:1fr 1.1fr;margin-top:50px;min-height:440px}.map-card{position:relative;overflow:hidden;background:#e2f0f4}.map-lines{position:absolute;inset:0;opacity:.8}.map-lines i{position:absolute;width:150%;height:25px;background:#fff;transform:rotate(-36deg);top:20%;left:-30%;box-shadow:0 0 0 1px #cadfe6}.map-lines i:nth-child(2){top:55%}.map-lines i:nth-child(3){transform:rotate(42deg);top:38%}.map-lines i:nth-child(4){transform:rotate(42deg);top:80%}.map-lines b{position:absolute;left:50%;top:32%;display:grid;place-items:center;width:45px;height:45px;border-radius:50%;background:#0c75ac;color:white;font-size:20px;box-shadow:0 3px 12px #6593a8}.map-content{position:absolute;bottom:0;left:0;background:#f8fcfd;padding:27px 35px;max-width:85%}.map-content h3{font-family:Manrope,sans-serif;font-size:25px;letter-spacing:-.04em;margin:10px 0}.map-content p{font-size:13px;color:#718b98}.location-photo{position:relative;min-height:400px}.location-photo img{width:100%;height:100%;position:absolute;object-fit:cover}.location-photo>span{position:absolute;bottom:20px;left:25px;color:#fff;font-size:10px;letter-spacing:.14em;font-weight:700;text-shadow:0 1px 8px #000}.location-photo>span span{margin-left:20px;font-weight:400}.closing{text-align:center;background:#0d4064;color:#fff;padding:100px 20px}.closing p{font-size:15px;opacity:.75;margin:25px auto 30px}.closing a{display:inline-block;background:white;color:#0b679c;padding:14px 25px;border-radius:25px;font-size:13px;font-weight:700}footer{display:flex;justify-content:space-between;gap:20px;padding:30px 7%;font-size:12px;color:#728d9b}footer strong{color:#0a659c;letter-spacing:.1em}.concept-b .hero{background:radial-gradient(ellipse at 50% 48%,#d6eef8,#b8dfef 62%,#a9d5e8);color:#12486c}.concept-b .hero-word{color:#15557e}.concept-b .tooth-a{display:none}.concept-b .tooth-b{display:block}.concept-b .hero-bottom{border-color:#1b668c55}.concept-b .scan-line{background:#fff;box-shadow:0 0 13px 3px #4ad7ff}.concept-b .care{background:#e8f4f7}.concept-b .closing{background:#d0eaf4;color:#164a69}.concept-b .closing a{background:#0b699f;color:white}@media(max-width:700px){.header{height:72px;padding:0 20px}.header nav{display:none}.header-cta{padding:11px 17px}.hero{padding:24px 20px 34px}.hero-top{font-size:8px}.hero-top span:last-child{display:none}.hero-center{height:380px}.hero-word{font-size:16vw;top:16%}.tooth-wrap{width:300px;height:350px;max-width:85vw}.hero-caption{font-size:8px;bottom:10px}.hero-bottom{display:block}.hero-intro{margin-top:23px}.scroll-hint{display:none}.section{padding:75px 22px}.section-heading{display:block}.section-heading>p{margin-top:20px}.services{grid-template-columns:1fr 1fr;margin-top:35px}.services article,.services article+article{padding:24px 12px;border-left:0}.services article:nth-child(even){border-left:1px solid #c8dee8;padding-left:22px}.services article:nth-child(n+3){border-top:1px solid #c8dee8}.care{grid-template-columns:1fr}.care-photo{min-height:320px}.care-copy{padding:65px 25px}.location-grid{grid-template-columns:1fr}.map-card{min-height:370px}.location-photo{min-height:300px}.closing{padding:75px 20px}footer{flex-direction:column;gap:9px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--ink:#123b59;--blue:#0969a7;--pale:#e8f4f8;--hero:#103f65;--hero-text:#fff;--serif:Georgia,serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#f9fcfd}a{color:inherit;text-decoration:none}button{font:inherit}.header{height:87px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#f9fcfd}.header nav{display:flex;gap:38px;font-size:13px;font-weight:600}.hero{background:radial-gradient(ellipse at 50% 53%,#267eb4 0%,#14527e 43%,#0b365b 100%);color:white;padding:28px 5% 40px;overflow:hidden}.hero-top,.hero-caption{display:flex;justify-content:space-between;letter-spacing:.17em;font-size:10px;font-weight:700;opacity:.75}.hero-center{height:480px;position:relative;display:flex;justify-content:center;align-items:center}.hero-word{position:absolute;top:12%;white-space:nowrap;font-family:Manrope,sans-serif;font-size:clamp(65px,12.3vw,190px);letter-spacing:-.075em;font-weight:800;color:rgba(255,255,255,.88);line-height:1}.tooth-wrap{position:relative;width:390px;height:440px;max-width:60vw;z-index:1}.tooth{position:absolute;width:100%;height:100%;object-fit:contain;}.tooth-b{display:none}.scan-line{position:absolute;left:8%;width:84%;height:2px;background:#bffaff;box-shadow:0 0 12px 4px #65e5ff;opacity:.85}.hero-caption{position:absolute;bottom:24px;width:100%;align-items:end}.hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:35px;border-top:1px solid #ffffff47;padding-top:29px}.eyebrow{font-size:10px;letter-spacing:.17em;font-weight:700}.hero h1,.section h2,.care h2,.closing h2{font-family:Manrope,sans-serif;font-weight:600;letter-spacing:-.055em;line-height:1.05;margin:14px 0 0}.hero h1{font-size:clamp(35px,4vw,59px)}em{font-family:var(--serif);font-weight:400}.hero-intro{max-width:280px;font-size:14px;line-height:1.6}.text-link{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:7px;font-size:12px;font-weight:700}.text-link span{margin-left:15px}.scroll-hint{font-size:9px;letter-spacing:.12em;white-space:nowrap}.scroll-hint span{font-size:19px;margin-left:10px}.section{padding:110px 7%}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px}.section-heading h2,.care h2,.closing h2{font-size:clamp(38px,4.4vw,65px)}.blue{color:#137bb4}.section-heading>p{max-width:280px;color:#6d8492;line-height:1.65;font-size:15px}.services{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-top:1px solid #c8dee8;border-bottom:1px solid #c8dee8}.services article{padding:32px 25px 32px 0}.services article+article{border-left:1px solid #c8dee8;padding-left:28px}.service-icon{display:block;color:#1686bb;font-size:38px;height:58px}.services h3{font-size:17px;margin:18px 0 10px}.services p{color:#708794;font-size:14px;line-height:1.55;margin:0}.care{display:grid;grid-template-columns:1.05fr 1fr;background:#cde5ee;min-height:540px}.care-photo{background:url('images/DentalKronePortada.jpeg') center center/cover}.care-copy{padding:90px 11%;display:flex;flex-direction:column;justify-content:center}.care-copy>p{line-height:1.8;color:#527385;max-width:400px;margin:28px 0 40px}.doctor{display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.1em;font-weight:700}.doctor-line{height:1px;width:45px;background:#2479a7}.doctor small{display:block;letter-spacing:0;font-size:13px;font-weight:400;margin-top:7px}.closing{text-align:center;background:#0d4064;color:#fff;padding:100px 20px}.closing p{font-size:15px;opacity:.75;margin:25px auto 30px}.closing a{display:inline-block;background:white;color:#0b679c;padding:14px 25px;border-radius:25px;font-size:13px;font-weight:700}footer{display:flex;justify-content:space-between;gap:20px;padding:30px 7%;font-size:12px;color:#728d9b}footer strong{color:#0a659c;letter-spacing:.1em}.concept-b .hero{background:radial-gradient(ellipse at 50% 48%,#d6eef8,#b8dfef 62%,#a9d5e8);color:#12486c}.concept-b .hero-word{color:#15557e}.concept-b .tooth-b{display:block}.concept-b .hero-bottom{border-color:#1b668c55}.concept-b .scan-line{background:#fff;box-shadow:0 0 13px 3px #4ad7ff}.concept-b .care{background:#e8f4f7}.concept-b .closing{background:#d0eaf4;color:#164a69}.concept-b .closing a{background:#0b699f;color:white}@media(max-width:700px){.header{height:72px;padding:0 20px}.header nav{display:none}.hero{padding:24px 20px 34px}.hero-top{font-size:8px}.hero-top span:last-child{display:none}.hero-center{height:380px}.hero-word{font-size:16vw;top:16%}.tooth-wrap{width:300px;height:350px;max-width:85vw}.hero-caption{font-size:8px;bottom:10px}.hero-bottom{display:block}.hero-intro{margin-top:23px}.scroll-hint{display:none}.section{padding:75px 22px}.section-heading{display:block}.section-heading>p{margin-top:20px}.services{grid-template-columns:1fr 1fr;margin-top:35px}.services article,.services article+article{padding:24px 12px;border-left:0}.services article:nth-child(even){border-left:1px solid #c8dee8;padding-left:22px}.services article:nth-child(n+3){border-top:1px solid #c8dee8}.care{grid-template-columns:1fr}.care-photo{min-height:320px}.care-copy{padding:65px 25px}.closing{padding:75px 20px}footer{flex-direction:column;gap:9px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Clean presentation and complete treatment list. */
 .hero-center{height:min(680px,75vh);min-height:440px}.hero-word{margin:0;translate:0 -30px}.services{grid-template-columns:repeat(3,1fr)}.services ul{margin:20px 0 0;padding-left:18px;color:#527385;font-size:15px;line-height:1.7}.services li+li{margin-top:8px}.services ul ul{margin:8px 0 0}.more-services{font-size:16px;font-weight:700;margin:24px 0 0}.care-copy .doctor{margin-top:32px}@media(max-width:700px){.hero-center{height:65vh;min-height:380px}.services{grid-template-columns:1fr}.services article,.services article+article{border-left:0;border-top:1px solid #c8dee8;padding:22px 0}.services article:first-child{border-top:0}}
 .hero .hero-word{font-size:clamp(65px,12.3vw,190px);line-height:1;letter-spacing:-.075em;font-weight:800}@media(max-width:700px){.hero .hero-word{font-size:16vw}}
-.hero .header{height:59px;padding:0;background:transparent}.concept-a .header-cta{background:#fff;color:#0c659c}
+.hero .header{height:59px;padding:0;background:transparent}
 .hero{display:flex;flex-direction:column}.hero-center{height:auto;flex:1}.tooth-wrap{width:480px;height:540px;max-width:85vw;max-height:65vh}@media(max-width:700px){.tooth-wrap{width:360px;height:420px}}
 
 @property --intro-offset {
@@ -43,7 +43,6 @@
 @keyframes initial-scan { from { --intro-offset: 50%; } to { --intro-offset: 0%; } }
 
 .tooth { mask-size: contain; mask-position: center; mask-repeat: no-repeat; }
-.tooth-a { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1160 1356'%3E%3Cpath d='M367,58 406,60 451,71 486,85 514,99 563,130 584,128 662,88 710,71 729,68 754,68 784,75 806,85 827,98 867,130 910,161 927,159 951,159 965,161 986,168 1009,182 1031,206 1045,232 1055,262 1062,298 1064,349 1059,399 1049,446 1032,500 1019,532 997,576 932,685 901,746 877,806 839,919 818,967 804,994 770,1049 748,1077 701,1122 675,1141 666,1145 638,1188 617,1212 617,1214 608,1222 608,1224 578,1253 556,1270 531,1284 509,1290 494,1289 483,1284 476,1277 470,1266 467,1251 468,1214 480,1140 486,1087 489,1036 489,996 487,962 481,916 473,881 462,853 454,858 442,871 423,897 379,975 323,1057 293,1115 259,1159 255,1172 246,1190 238,1201 224,1212 215,1215 202,1215 187,1209 171,1194 159,1176 144,1142 132,1104 124,1072 115,1020 110,959 110,877 116,814 131,702 133,627 128,580 109,484 102,431 101,374 105,338 111,307 126,259 149,211 180,165 213,129 215,129 229,115 249,100 291,76 330,63Z'/%3E%3C/svg%3E"); }
 .tooth-b { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1191 1320'%3E%3Cpath d='M677,86 695,88 714,93 727,98 753,113 791,138 798,146 852,169 858,169 875,164 899,160 911,160 931,161 944,165 953,168 970,177 992,204 1002,225 1009,243 1010,252 1019,285 1024,312 1026,343 1027,375 1024,412 1017,463 1005,522 988,586 985,595 978,623 972,644 966,682 963,716 963,742 968,804 969,814 973,864 972,892 971,904 970,928 965,969 954,1019 939,1072 924,1110 910,1138 902,1151 892,1165 879,1177 874,1180 869,1182 858,1183 853,1182 845,1178 836,1169 828,1154 817,1129 794,1124 802,1085 804,1064 802,1065 801,1071 800,1085 798,1095 787,1144 780,1161 777,1174 763,1211 751,1232 740,1246 727,1256 713,1259 708,1258 699,1255 687,1246 680,1239 666,1214 654,1188 648,1172 637,1139 624,1091 603,1085 607,1070 616,1065 616,1063 607,1065 602,1078 599,1087 592,1105 580,1127 576,1132 568,1139 563,1141 554,1142 547,1141 542,1139 534,1133 524,1119 505,1084 501,1073 474,1070 480,1030 481,1026 484,1022 482,1019 478,1024 469,1083 465,1106 455,1148 444,1179 437,1193 430,1204 418,1213 414,1214 406,1215 397,1213 380,1201 376,1197 367,1186 351,1162 325,1114 311,1081 304,1063 294,1032 286,1003 276,956 271,912 271,902 270,884 270,860 272,823 275,799 276,753 273,735 272,723 270,707 266,686 250,637 213,547 201,506 193,475 189,449 186,417 185,405 186,359 188,339 197,301 206,272 215,251 236,214 258,185 268,173 286,158 295,152 309,145 326,139 342,135 369,131 401,133 438,141 458,148 466,149 473,148 511,137 546,123 575,111 615,97 632,92 658,87Z'/%3E%3C/svg%3E"); }
 
 /* The same viewport-sized gradient shows through the pinned scene and the page below. */
@@ -81,8 +80,6 @@ body .scan-stage .hero, body .care {
 }
 .scan-line { opacity: var(--laser-alpha, .85); }
 .tooth-grid { opacity: var(--mesh-alpha, 1); }
-.map-content { background: var(--panel); }
-.map-content :is(span,p) { color: var(--page-text); }
 .doctor-line { background: currentColor; }
 @media (max-width: 700px) {
   .scan-stage .treatments { padding-inline: 20px; }
@@ -93,20 +90,7 @@ body .scan-stage .hero, body .care {
 }
 
 .scan-stage::after { content: ""; display: block; height: 110svh; }
-.guide-heading, .guide-caption, .tooth-guide { visibility: hidden; opacity: var(--guide, 0); }
-.guide-visible :is(.guide-heading, .guide-caption, .tooth-guide) { visibility: visible; }
-.guide-heading, .guide-caption {
-  position: absolute;
-  z-index: 2;
-  width: 100%;
-  text-align: center;
-  color: var(--page-text);
-}
-.guide-heading { top: 0; pointer-events: none; }
-.guide-heading h2 { font: 600 clamp(28px,4vw,54px)/1.05 Manrope,sans-serif; letter-spacing: -.05em; margin: 0; }
-.guide-caption { bottom: 0; }
-.guide-caption p { max-width: 43ch; margin: 0 auto 12px; line-height: 1.45; text-wrap: balance; }
-.guide-caption button, dialog button {
+dialog button {
   cursor: pointer;
   color: inherit;
   background: var(--panel);
@@ -115,40 +99,6 @@ body .scan-stage .hero, body .care {
   padding: 8px 18px;
 }
 .tooth-wrap { container-type: size; }
-.tooth-guide {
-  position: absolute;
-  width: min(100cqw, 85.55cqh);
-  aspect-ratio: 1160 / 1356;
-  left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-.pin {
-  position: absolute;
-  color: #07577b;
-  --leader: clamp(24px, 6vw, 108px);
-}
-.pin-cleaning { left: 42%; top: 17%; }
-.pin-enamel { left: 71%; top: 38%; }
-.pin-root { left: 48%; top: 76%; }
-.pin::before {
-  content: ""; position: absolute; width: 9px; height: 9px;
-  transform: translate(-50%,-50%); background: white; border: 2px solid currentColor; border-radius: 50%;
-}
-.pin::after { content: ""; position: absolute; top: 0; right: 4px; width: var(--leader); height: 1.5px; background: #3291af; }
-.pin button {
-  pointer-events: auto; position: absolute; right: calc(4px + var(--leader)); top: 0;
-  transform: translateY(-50%); white-space: nowrap; padding: 10px 15px; border-radius: 24px;
-  border: 1px solid #9bc8da; background: #eefaff; color: #104b6a;
-  font-size: 14px; font-weight: 600; cursor: pointer;
-}
-.pin button[aria-pressed="true"] { background: #0b527a; color: white; border-color: white; }
-.pin:has([aria-pressed="true"])::before { background: #00c3e4; box-shadow: 0 0 0 4px #fff9; }
-.pin-enamel::after { left: 4px; right: auto; }
-.pin-enamel button { left: calc(4px + var(--leader)); right: auto; }
-.hero[data-selected="blanqueamiento"] .tooth:not(.tooth-grid) {
-  filter: brightness(calc(1 + .17 * var(--guide,0))) saturate(calc(1 - .4 * var(--guide,0)));
-}
 dialog { color: var(--page-text); background: var(--panel); border: 1px solid var(--rule); border-radius: 16px; width: min(920px,92vw); max-height: 80svh; padding: 24px; }
 dialog::backdrop { background: rgb(4 25 43 / 72%); }
 dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -156,21 +106,10 @@ dialog h2 { font-size: clamp(20px,3vw,32px); margin: 0; }
 dialog .services { margin-top: 22px; }
 dialog .services ul { color: inherit; }
 @media (max-width: 700px) {
-  .pin { --leader: 12px; }
-  .pin button { font-size: 13px; padding: 9px 10px; }
-  .pin-enamel { left: 63%; }
-  .guide-caption p { font-size: 15px; }
   dialog .services { grid-template-columns: 1fr; }
 }
 @media (max-height: 650px) {
   .tooth-wrap { max-height: 52svh; }
-  .guide-heading h2 { font-size: 28px; }
-  .guide-caption p { margin-bottom: 4px; }
-}
-@media (max-width: 360px) {
-  .pin { --leader: 6px; }
-  .pin-cleaning { left: 48%; }
-  .pin-enamel { left: 55%; }
 }
 
 .brand {
@@ -197,21 +136,10 @@ dialog .services ul { color: inherit; }
   [data-intro="ready"] .floating-tooth {
     animation: float-tooth 3.4s ease-in-out 1.55s infinite alternate;
   }
-  .guide-visible .floating-tooth:has(.pin button:is(:hover, :focus-visible)) {
-    animation-play-state: paused;
-  }
 }
 @keyframes float-tooth {
   from { transform: translateY(0); }
   to { transform: translateY(-13px); }
-}
-
-.pin-implant { left: 58%; top: 58%; }
-.pin-implant::after { right: auto; left: 4px; }
-.pin-implant button { right: auto; left: calc(4px + var(--leader)); }
-@media (max-width: 700px) {
-  .pin-root button, .pin-implant button { white-space: normal; width: 105px; }
-  .pin-implant { left: 54%; }
 }
 
 .floating-tooth::before {
@@ -242,50 +170,8 @@ html.awaiting-treatments { overflow-y: auto; }
   height: calc(100dvh + var(--scan-distance));
   overflow: clip;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .tooth-guide { opacity: 1; }
-  .pin::before { opacity: clamp(0, calc(var(--guide, 0) * 5), 1); }
-  .pin::after {
-    transform-origin: right;
-    transform: scaleX(clamp(0, calc(var(--guide, 0) * 1.7), 1));
-  }
-  :is(.pin-enamel, .pin-implant)::after { transform-origin: left; }
-  .pin button {
-    --concealed: clamp(0%, calc((1 - var(--guide, 0)) * 140%), 100%);
-    clip-path: inset(0 0 0 var(--concealed) round 24px);
-  }
-  :is(.pin-enamel, .pin-implant) button {
-    clip-path: inset(0 var(--concealed) 0 0 round 24px);
-  }
-}
 
-/* Proposal 1: the scroll playhead scrubs the hop through a negative delay, so it also rewinds. */
-@media (prefers-reduced-motion: no-preference) {
-  .concept-a .tooth-surfaces {
-    transform-origin: 50% 94%;
-    animation: tooth-hop 1s linear calc(var(--hop, 0) * -1s) both paused;
-  }
-  .concept-a[class] .floating-tooth::before {
-    animation: shadow-float 3.4s ease-in-out 1.55s infinite alternate,
-      shadow-hop 1s linear calc(var(--hop, 0) * -1s) both paused;
-  }
-}
-@keyframes tooth-hop {
-  0% { transform: none; animation-timing-function: ease-in-out; }
-  18% { transform: scale(1.07, .9); animation-timing-function: cubic-bezier(.2,.6,.35,1); }
-  48% { transform: translateY(-17%) rotate(-7deg) scale(.98, 1.03); animation-timing-function: cubic-bezier(.6,0,.85,.5); }
-  72% { transform: rotate(1deg) scale(.98, 1.03); animation-timing-function: ease-out; }
-  80% { transform: scale(1.06, .92); animation-timing-function: ease-in-out; }
-  91% { transform: translateY(-1.5%) scale(.99, 1.015); animation-timing-function: ease-in-out; }
-  100% { transform: none; }
-}
-@keyframes shadow-hop {
-  0%, 100% { scale: 1; }
-  18%, 80% { scale: 1.12 1; }
-  48% { scale: .6 .8; }
-}
-
-/* Proposal 2 uses the same 3D surface throughout the scan and guide. */
+/* The same 3D surface is used throughout the scan and guide. */
 .tooth-3d { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
 .concept-b .tooth-3d-ready .tooth-3d { display: block; }
 .concept-b .tooth-3d-ready .tooth-surfaces { opacity: 0; } /* keeps the alt text exposed */
@@ -297,7 +183,7 @@ html.awaiting-treatments { overflow-y: auto; }
 @media (max-width: 700px) { .hero-word { translate: 0 -25px; } }
 @media (max-height: 650px) { .tooth-wrap { max-height: 50svh; } }
 
-/* Proposal 2: the title flies into the logo, which then stays as a floating header. */
+/* The title flies into the logo, which then stays as a floating header. */
 .concept-b .scan-stage .hero { z-index: 3; }
 .concept-b .brand {
   position: fixed;
@@ -346,7 +232,7 @@ html.awaiting-treatments { overflow-y: auto; }
   .concept-b .brand::before { left: -20px; }
 }
 
-/* Contact details, shared by both proposals. */
+/* Contact details. */
 .cta {
   display: inline-block;
   padding: 13px 24px;
@@ -359,38 +245,27 @@ html.awaiting-treatments { overflow-y: auto; }
   white-space: nowrap;
 }
 .cta:hover { background: #084f79; }
-.concept-a .cta { background: #fff; color: #0c5684; }
-.concept-a .cta:hover { background: #d5ecf8; }
-.cta:focus-visible, .map-link:focus-visible, .phone:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.cta:focus-visible, .map-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .map { width: 100%; background: #dcebf2; isolation: isolate; font-family: inherit; }
 .map .leaflet-tile-pane { filter: grayscale(.8) sepia(.2) hue-rotate(168deg) saturate(1.25) brightness(1.03); }
 .map .leaflet-bar a { color: #0b527a; }
 .map-pin { filter: drop-shadow(0 4px 5px rgb(6 46 74 / 35%)); }
 .map-pin::before { content: ""; position: absolute; inset: 0; background: #0b699f; clip-path: polygon(8% 0, 92% 5%, 100% 68%, 64% 79%, 50% 100%, 38% 80%, 0 72%); }
 .map-pin svg { position: absolute; left: 14px; top: 9px; width: 30px; height: 37px; }
-.map-content h3 { font: 700 clamp(26px, 2.6vw, 38px)/1.1 Manrope, sans-serif; letter-spacing: -.04em; margin: 0 0 16px; }
-:is(.map-content, .route-copy) :is(address, p) { font-size: 17px; font-style: normal; line-height: 1.55; margin: 0 0 10px; color: inherit; }
-.phone { font-weight: 700; }
+.route-copy :is(address, p) { font-size: 17px; font-style: normal; line-height: 1.55; margin: 0 0 10px; color: inherit; }
 .map-link { border-bottom: 1px solid; padding-bottom: 3px; font-size: 15px; font-weight: 600; }
 .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 22px; }
-
-/* The map keeps its own area, so its controls and credits are never covered. */
-.concept-a .map-card { display: flex; flex-direction: column; background: none; }
-.concept-a .map { flex: 1; min-height: 340px; }
-.concept-a .map-content { position: static; max-width: none; padding: 28px 32px 32px; color: var(--page-text); }
 
 .concept-b .header-call { position: fixed; top: 36px; right: 5%; }
 @media (max-width: 700px) {
   .cta { padding: 12px 18px; }
   .header-call { font-size: 13px; padding: 11px 15px; }
   .concept-b .header-call { right: 20px; top: 38px; }
-  .concept-a .map-content { padding: 24px 20px 28px; }
 }
 @media (max-width: 370px) {
   .wordmark { font-size: 15px; }
   .header-call { padding-inline: 11px; }
 }
-.concept-a footer, .concept-a footer strong { color: #c9e3f2; }
 
 /* The dentist: details on the left, large portrait on the right. */
 .dentist {
@@ -406,8 +281,6 @@ html.awaiting-treatments { overflow-y: auto; }
 /* The cutout is cropped at the waist, so it always stands on the bottom edge of the section. */
 .dentist-photo { align-self: end; }
 .dentist-photo img { display: block; width: 100%; max-width: 580px; height: auto; margin-inline: auto; }
-/* Proposal 1: the waist fades into the page instead of ending in a hard cut. */
-.concept-a .dentist-photo { mask-image: linear-gradient(#000 78%, transparent); }
 .concept-b .dentist { color: #12486c; }
 @media (max-width: 700px) {
   .dentist { display: block; padding: 60px 22px 0; }
@@ -415,7 +288,7 @@ html.awaiting-treatments { overflow-y: auto; }
   .concept-b .dentist { padding-top: 120px; }
 }
 
-/* Proposal 2: the tooth steps aside while it turns, and the treatments run in two opposite strips. */
+/* The tooth steps aside while it turns, and the treatments run in two opposite strips. */
 .icon-sprite { position: absolute; }
 .concept-b .floating-tooth {
   --side: calc(var(--hop, 0) * var(--hop, 0) * (3 - 2 * var(--hop, 0)));
@@ -473,7 +346,7 @@ html.awaiting-treatments { overflow-y: auto; }
   .strip [aria-hidden="true"]:is(ul) { display: none; }
 }
 
-/* Proposal 2: two rows with photo and copy level with each other. Only the seam between them leans,
+/* Two rows with photo and copy level with each other. Only the seam between them leans,
    54% to 46% and back, so it runs on from row to row like the strokes of the K. */
 .concept-b .care, .route { position: relative; color: #12486c; background: #f7fcfe; }
 .concept-b .care {
@@ -517,21 +390,10 @@ html.awaiting-treatments { overflow-y: auto; }
   .route .leaflet-right { right: 0; }
 }
 
-/* Proposal 1: the office photo keeps the page margin and its full frame, so its logo is never cropped. */
-.concept-a .care { align-items: center; min-height: 0; padding: 40px 7% 0; }
-.concept-a .care-photo { min-height: 0; aspect-ratio: 1280 / 858; }
-@media (max-width: 700px) {
-  .concept-a .care { padding: 40px 22px 0; }
-  .concept-a .care-copy { padding: 36px 0 20px; }
-}
-
-/* Phones and tablets, both proposals. */
+/* Phones and tablets. */
 @media (max-width: 700px) {
   /* The title is 6.45 times as wide as its font size: fit it between the margins. */
   .hero .hero-word { font-size: calc((100vw - 44px) / 6.45); }
-  .guide-heading { top: 14px; }
-  .pin-cleaning button { white-space: normal; width: 105px; }
-  .pin-enamel { left: 57%; }
   .services article:nth-child(n) { padding-left: 0; }
   footer { padding-inline: 22px; }
 }
@@ -556,11 +418,6 @@ html.awaiting-treatments { overflow-y: auto; }
   .hero .hero-word { font-size: min(12.3vw, 21svh); translate: 0 -24px; }
   .floating-tooth { top: 8px; }
   .tooth-wrap { width: 42svh; max-height: 46svh; }
-  .guide-heading { top: 0; }
-  .guide-heading h2 { font-size: 24px; }
-  .guide-caption button { padding: 5px 16px; }
-  .pin { --leader: 40px; }
-  .pin button { width: auto; white-space: nowrap; padding: 5px 12px; font-size: 13px; }
   .concept-b .brand { top: 17px; }
   .concept-b .header-call { top: 22px; }
   .treatments-panel h2 { font-size: 30px; margin-bottom: 10px; }
