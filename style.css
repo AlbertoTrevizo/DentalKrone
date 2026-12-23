@@ -256,7 +256,6 @@ html.awaiting-treatments { overflow-y: auto; }
 .map-link { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 3px 12px rgb(6 46 74 / 22%); }
 .map-link:hover { background: #e3f2f9; }
 .map-link svg { height: 32px; }
-.contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 22px; }
 
 .concept-b .header-call { position: fixed; top: 36px; right: 5%; }
 .header-call svg { display: none; }
@@ -281,6 +280,9 @@ html.awaiting-treatments { overflow-y: auto; }
 }
 .dentist-copy h2 { font: 700 clamp(38px, 4.8vw, 76px)/1.04 Manrope, sans-serif; letter-spacing: -.05em; margin: 0 0 18px; text-wrap: balance; }
 .dentist-role { font-size: clamp(20px, 1.8vw, 26px); margin: 0 0 28px; }
+.licenses { display: flex; flex-wrap: wrap; gap: 18px 40px; margin: 0; }
+.licenses dt { font-size: 15px; }
+.licenses dd { margin: 4px 0 0; font-size: 19px; font-weight: 700; }
 /* The cutout is cropped at the waist, so it always stands on the bottom edge of the section. */
 .dentist-photo { align-self: end; }
 .dentist-photo img { display: block; width: 100%; max-width: 580px; height: auto; margin-inline: auto; }
@@ -373,7 +375,7 @@ html.awaiting-treatments { overflow-y: auto; }
 :is(.concept-b .care-copy, .route-copy) h2 { font: 700 clamp(38px, 4.8vw, 76px)/1.04 Manrope, sans-serif; letter-spacing: -.05em; margin: 0; }
 /* The map runs under the photo, whose slanted edge trims it. */
 .route-info { display: flex; flex-direction: column; width: 54%; min-height: clamp(600px, 88svh, 860px); }
-.route-copy { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 32px; padding: 64px 18% 40px 7vw; }
+.route-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 22px; padding: 64px 18% 40px 7vw; }
 .route-copy h2 { width: 100%; }
 .route-copy address { margin: 0; }
 .route .map { flex: 1; min-height: 320px; }
